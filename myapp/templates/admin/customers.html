@@ -1,0 +1,140 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Customers - DripNestIndia Admin{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block page_subtitle %}Manage your customer base{% endblock %}
+
+{% block content %}
+<div class="customers-container">
+    <!-- Top Actions -->
+    <div class="top-actions">
+        <div class="search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by name, email or phone..." class="search-input">
+        </div>
+        <button class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <select class="filter-select">
+            <option value="">All Customers</option>
+            <option value="new">New</option>
+            <option value="returning">Returning</option>
+            <option value="vip">VIP</option>
+        </select>
+        <select class="filter-select">
+            <option value="">All Time</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+            <option value="year">This Year</option>
+        </select>
+    </div>
+
+    <!-- Customers Table -->
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Orders</th>
+                    <th>Total Spent</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr class="table-row">
+                    <td>
+                        <div class="customer-cell">
+                            <div class="customer-avatar">
+                                {{ customer.name|first|upper }}
+                            </div>
+                            <div class="customer-details">
+                                <p class="customer-name">{{ customer.name }}</p>
+                                <p class="customer-tier">{{ customer.tier|default:"Regular" }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone|default:"N/A" }}</td>
+                    <td>
+                        <span class="orders-count">{{ customer.total_orders|default:"0" }}</span>
+                    </td>
+                    <td class="amount">₹{{ customer.total_spent|default:"0" }}</td>
+                    <td>{{ customer.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <span class="status-badge {% if customer.active %}status-active{% else %}status-inactive{% endif %}">
+                            {% if customer.active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="action-btn" title="More actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="action-menu">
+                                <a href="#" class="action-menu-item">View Profile</a>
+                                <a href="#" class="action-menu-item">View Orders</a>
+                                <a href="#" class="action-menu-item">Send Email</a>
+                                <div class="action-menu-divider"></div>
+                                <a href="#" class="action-menu-item delete">Block Customer</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <p>No customers found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="pagination-btn" disabled>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="pagination-info">Showing 1 to 10 of {{ total_customers|default:"0" }} customers</span>
+        <button class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Action menu toggle
+        const actionBtns = document.querySelectorAll('.action-btn');
+        actionBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const menu = this.nextElementSibling;
+                menu.classList.toggle('active');
+            });
+        });
+
+        // Close menus on outside click
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.action-menu.active').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        });
+    });
+</script>
+{% endblock %}

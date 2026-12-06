@@ -1,0 +1,247 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Products - DripNestIndia Admin{% endblock %}
+{% block page_title %}Products{% endblock %}
+{% block page_subtitle %}Manage your product catalog{% endblock %}
+
+{% block content %}
+<div class="products-container">
+    <!-- Top Actions Bar -->
+    <div class="top-actions">
+        <div class="action-group">
+            <button class="btn btn-primary" id="addProductBtn">
+                <i class="fas fa-plus"></i>
+                Add New Product
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Export
+            </button>
+        </div>
+        <div class="search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search products..." class="search-input">
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <select class="filter-select">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <select class="filter-select">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="low_stock">Low Stock</option>
+        </select>
+        <select class="filter-select">
+            <option value="">Sort By</option>
+            <option value="newest">Newest</option>
+            <option value="popular">Most Popular</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <!-- Products Table -->
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>
+                        <input type="checkbox" class="select-all">
+                    </th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Sales</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr class="table-row">
+                    <td>
+                        <input type="checkbox" class="select-item">
+                    </td>
+                    <td>
+                        <div class="product-cell">
+                            {% if product.image.url %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-thumbnail">
+                            {% else %}
+                            <div class="product-thumbnail placeholder">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            {% endif %}
+                            <div class="product-info">
+                                <p class="product-name">{{ product.name }}</p>
+                                <p class="product-sku">SKU: {{ product.id }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="category-badge">{{ product.category.name }}</span>
+                    </td>
+                    <td class="price">₹{{ product.price }}</td>
+                    <td>
+                        <span class="stock-badge {% if product.stock > 20 %}in-stock{% elif product.stock > 0 %}low-stock{% else %}out-of-stock{% endif %}">
+                            {{ product.stock }} units
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge status-active">Active</span>
+                    </td>
+                    <td>
+                        <span class="sales-count">{{ product.sales|default:"0" }}</span>
+                    </td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="action-btn" title="More actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="action-menu">
+                                <a href="#" class="action-menu-item">Edit</a>
+                                <a href="#" class="action-menu-item">Duplicate</a>
+                                <a href="#" class="action-menu-item">View</a>
+                                <div class="action-menu-divider"></div>
+                                <a href="#" class="action-menu-item delete">Delete</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <p>No products found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="pagination-btn" disabled>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="pagination-info">Showing 1 to 10 of {{ total_products|default:"0" }} products</span>
+        <button class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Add Product Modal (hidden by default) -->
+<div class="modal" id="addProductModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add New Product</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form class="modal-form">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" placeholder="Enter product name" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select required>
+                    <option value="">Select category</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock</label>
+                    <input type="number" placeholder="0" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea placeholder="Product description" rows="4"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add Product Modal
+        const addProductBtn = document.getElementById('addProductBtn');
+        const addProductModal = document.getElementById('addProductModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const modalClose = document.querySelector('.modal-close');
+
+        if (addProductBtn) {
+            addProductBtn.addEventListener('click', function() {
+                addProductModal.classList.add('active');
+            });
+        }
+
+        [cancelBtn, modalClose].forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    addProductModal.classList.remove('active');
+                });
+            }
+        });
+
+        // Close modal on outside click
+        addProductModal.addEventListener('click', function(e) {
+            if (e.target === addProductModal) {
+                addProductModal.classList.remove('active');
+            }
+        });
+
+        // Select all checkbox
+        const selectAll = document.querySelector('.select-all');
+        const selectItems = document.querySelectorAll('.select-item');
+        
+        if (selectAll) {
+            selectAll.addEventListener('change', function() {
+                selectItems.forEach(item => {
+                    item.checked = this.checked;
+                });
+            });
+        }
+
+        // Action menu toggle
+        const actionBtns = document.querySelectorAll('.action-btn');
+        actionBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const menu = this.nextElementSibling;
+                menu.classList.toggle('active');
+            });
+        });
+
+        // Close menus on outside click
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.action-menu.active').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        });
+    });
+</script>
+{% endblock %}

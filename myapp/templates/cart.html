@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart — DripNestIndia</title>
+  <meta name="description" content="Review your selected items and proceed to checkout.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{% url 'myapp:home' %}" class="nav-logo">DripNest<span class="accent">India</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'myapp:home' %}">Home</a></li>
+      <li><a href="{% url 'myapp:products' %}">Products</a></li>
+      <li><a href="{% url 'myapp:about' %}">About</a></li>
+      <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+      <li><a href="{% url 'myapp:order_history' %}">My orders</a></li>
+    </ul>
+    <div class="nav-actions">
+      <!-- YAHAN CART ICON FIX KIYA HAI -->
+      <a href="{% url 'myapp:cart' %}" class="cart-btn" aria-label="Cart" style="position: relative; display: flex; align-items: center;">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span data-cart-count style="position: absolute; top: -8px; right: -12px; background: #d81b60; color: #fff; font-size: 11px; font-weight: bold; height: 18px; min-width: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding: 0 4px;">{{ cart_count|default:"0" }}</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{% url 'myapp:home' %}">🏠 Home</a>
+  <a href="{% url 'myapp:products' %}">👕 Products</a>
+  <a href="{% url 'myapp:about' %}">✨ About</a>
+  <a href="{% url 'myapp:contact' %}">📞 Contact</a>
+  <!-- YAHAN BHI MOBILE FIX HAI -->
+  <a href="{% url 'myapp:cart' %}" class="active">🛍️ Cart (<span data-cart-count>{{ cart_count|default:"0" }}</span>)</a>
+</div>
+
+<div class="page-content">
+
+  <section class="page-hero-mini">
+    <div class="section-wrap" style="padding:40px 24px;">
+      <span class="section-label">Your Bag</span>
+      <h1 class="section-title">Shopping Cart</h1>
+      <p class="section-subtitle">Review your items and place your order.</p>
+    </div>
+  </section>
+
+  {% include "store_messages.html" %}
+  <div id="cart-live" aria-busy="false">{% include "cart_contents.html" %}</div>
+  <p id="cart-update-status" class="cart-update-status" role="status"></p>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'myapp:home' %}" class="footer-logo">DripNest<span class="accent">India</span></a>
+        <p class="footer-desc">Aesthetic fashion for those who wear their identity. Premium fits, Indian hearts. Founded with a love for clean, bold style.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="{% url 'myapp:home' %}">Home</a></li>
+          <li><a href="{% url 'myapp:products' %}">All Products</a></li>
+          <li><a href="{% url 'myapp:about' %}">About Us</a></li>
+          <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="{% url 'myapp:products' %}?cat=tshirts">T-Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}?cat=shirts">Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}?cat=trousers">Trousers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        {% include "store_footer_contact.html" %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DripNestIndia. All rights reserved.</p>
+      <div class="footer-bottom-links">{% include "policy_links.html" %}</div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/cart_quantity.js' %}"></script>
+</body>
+</html>

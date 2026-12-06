@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — DripNestIndia</title>
+  <meta name="description" content="Get in touch with DripNestIndia — Use our contact form for order, sizing and return questions.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{% url 'myapp:home' %}" class="nav-logo">DripNest<span class="accent">India</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'myapp:home' %}">Home</a></li>
+      <li><a href="{% url 'myapp:products' %}">Products</a></li>
+      <li><a href="{% url 'myapp:about' %}">About</a></li>
+      <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+      <li><a href="{% url 'myapp:order_history' %}">My orders</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="{% url 'myapp:cart' %}" class="cart-btn" aria-label="Cart" style="position: relative; display: flex; align-items: center;">
+  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+  <span style="position: absolute; top: -8px; right: -12px; background: #d81b60; color: #fff; font-size: 11px; font-weight: bold; height: 18px; min-width: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding: 0 4px;">{{ cart_count|default:"0" }}</span>
+</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{% url 'myapp:home' %}">🏠 Home</a>
+  <a href="{% url 'myapp:products' %}">👕 Products</a>
+  <a href="{% url 'myapp:about' %}">✨ About</a>
+  <a href="{% url 'myapp:contact' %}">📞 Contact</a>
+  <a href="{% url 'myapp:order_history' %}">My orders</a>
+  <a href="{% url 'myapp:cart' %}">🛍️ Cart (<span id="real-mobile-cart-count">{{ cart_count|default:"0" }}</span>)</a>
+</div>
+
+
+<div class="page-content">
+
+  <!-- PAGE HERO -->
+  <section style="background:var(--accent);padding:56px 24px;text-align:center;">
+    <div style="max-width:640px;margin:0 auto;">
+      <span class="section-label" style="color:rgba(255,255,255,0.55);">We're Here</span>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,3.8rem);color:#fff;font-weight:700;margin-bottom:10px;">Get in Touch</h1>
+      <p style="color:rgba(255,255,255,0.65);font-weight:300;font-size:1rem;">
+        Questions, orders, feedback — we'd love to hear from you. 
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT LAYOUT -->
+  <div class="contact-layout">
+
+    <!-- LEFT: CONTACT INFO -->
+    <div class="contact-info-col">
+      <h2>Contact support</h2>
+      <p>Use the form for questions about products, delivery, returns or exchanges. Include your order number for order-related questions.</p>
+      <div class="contact-methods">
+        {% if store_contact.whatsapp_url %}<a class="contact-method" href="{{ store_contact.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>{% endif %}
+        {% if store_contact.phone %}<a class="contact-method" href="tel:{{ store_contact.phone }}">Call {{ store_contact.phone }}</a>{% endif %}
+        {% if store_contact.email %}<a class="contact-method" href="mailto:{{ store_contact.email }}">Email {{ store_contact.email }}</a>{% endif %}
+        {% if store_contact.instagram_url %}<a class="contact-method" href="{{ store_contact.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+      </div>
+      {% if store_contact.business_address %}<p>{{ store_contact.business_address|linebreaksbr }}</p>{% endif %}
+      {% if store_contact.support_hours %}<p>{{ store_contact.support_hours }}</p>{% endif %}
+      <p><a href="{% url 'myapp:order_history' %}">Track an order</a></p>
+    </div>
+
+    <div class="contact-form-box">
+      <h3>Send Us a Message</h3>
+
+      <!-- SUCCESS STATE (hidden by default) -->
+      {% include "store_messages.html" %}
+      <form id="contact-form" method="post" action="{% url 'myapp:contact' %}">
+        {% csrf_token %}
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Your Name *</label>
+            <input type="text" id="c-name" name="name" placeholder="Rahul Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" name="phone" placeholder="98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-email">Email Address *</label>
+          <input type="email" id="c-email" name="email" placeholder="rahul@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="c-subject">Subject</label>
+          <select id="c-subject" name="subject">
+            <option value="">Select a topic...</option>
+            <option>Order Tracking</option>
+            <option>Return / Exchange</option>
+            <option>Product Query</option>
+            <option>Sizing Help</option>
+            <option>Bulk / Wholesale Order</option>
+            <option>Collaboration / Influencer</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        
+
+        <div class="form-group">
+          <label for="c-message">Your Message *</label>
+          <textarea id="c-message" name="message" rows="4" placeholder="Tell us how we can help you..." required style="min-height:100px;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z"/></svg>
+          Send Message
+        </button>
+
+        <p style="font-size:11px;text-align:center;color:var(--text-light);margin-top:12px;">
+          🔒 Your info is safe with us. We never share or sell your data.
+        </p>
+      </form>
+
+    </div><!-- end contact-form-box -->
+
+  </div><!-- end contact-layout -->
+
+  <!-- FAQ SECTION -->
+  <section style="background:#fff;padding:72px 24px;">
+    <div style="max-width:900px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="section-label">Quick Answers</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;" class="stagger">
+        <!-- FAQ items -->
+        <details class="anim" style="background:var(--bg);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;">
+          <summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            How long does delivery take?
+            <span style="font-size:20px;color:var(--accent);font-weight:300;">+</span>
+          </summary>
+          <p style="padding:0 20px 18px;color:var(--text-mid);font-weight:300;line-height:1.75;font-size:.92rem;">
+            We dispatch orders within 24–48 hours. Standard delivery across India takes 3–7 business days depending on your location. Metro cities usually receive orders in 3–4 days.
+          </p>
+        </details>
+
+        <details class="anim" style="background:var(--bg);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;">
+          <summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            What is your return / exchange policy?
+            <span style="font-size:20px;color:var(--accent);font-weight:300;">+</span>
+          </summary>
+          <p style="padding:0 20px 18px;color:var(--text-mid);font-weight:300;line-height:1.75;font-size:.92rem;">
+            See our <a href="{% url 'myapp:store_policy' 'returns' %}">returns and exchanges policy</a>.
+          </p>
+        </details>
+
+        <details class="anim" style="background:var(--bg);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;">
+          <summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            Do you ship pan-India?
+            <span style="font-size:20px;color:var(--accent);font-weight:300;">+</span>
+          </summary>
+          <p style="padding:0 20px 18px;color:var(--text-mid);font-weight:300;line-height:1.75;font-size:.92rem;">
+            Yes! We ship to all states and union territories across India. Free shipping is available on orders above ₹{{ shipping_rules.free_above|floatformat:"-2" }}. Standard shipping is ₹{{ shipping_rules.fee|floatformat:"-2" }} for orders of ₹{{ shipping_rules.free_above|floatformat:"-2" }} or less.
+          </p>
+        </details>
+
+        <details class="anim" style="background:var(--bg);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;">
+          <summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            How do I know which size to order?
+            <span style="font-size:20px;color:var(--accent);font-weight:300;">+</span>
+          </summary>
+          <p style="padding:0 20px 18px;color:var(--text-mid);font-weight:300;line-height:1.75;font-size:.92rem;">
+            Each product page lists the size sold. Use the contact form if you need measurements before ordering.
+          </p>
+        </details>
+
+        <details class="anim" style="background:var(--bg);border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;">
+          <summary style="padding:18px 20px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none;">
+            Can I do bulk or wholesale orders?
+            <span style="font-size:20px;color:var(--accent);font-weight:300;">+</span>
+          </summary>
+          <p style="padding:0 20px 18px;color:var(--text-mid);font-weight:300;line-height:1.75;font-size:.92rem;">
+            Absolutely! We offer special pricing for bulk orders (10+ pieces). Use the contact form to share the products and quantities you need.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'myapp:home' %}" class="footer-logo">DripNest<span class="accent">India</span></a>
+        <p class="footer-desc">Aesthetic fashion for those who wear their identity. Premium fits, Indian hearts. Founded with a love for clean, bold style.</p>
+        {% include "store_social.html" %}
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="{% url 'myapp:home' %}">Home</a></li>
+          <li><a href="{% url 'myapp:products' %}">All Products</a></li>
+          <li><a href="{% url 'myapp:about' %}">About Us</a></li>
+          <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+          <li><a href="{% url 'myapp:cart' %}">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="{% url 'myapp:products' %}">T-Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}">Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}">Trousers</a></li>
+          <li><a href="{% url 'myapp:products' %}">Combo Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        {% include "store_footer_contact.html" %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 DripNestIndia. All rights reserved.</p>
+      <div class="footer-bottom-links">{% include "policy_links.html" %}</div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+{% include "floating_cart.html" %}
+</body>
+</html>

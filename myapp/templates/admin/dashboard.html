@@ -1,0 +1,78 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Store overview | DripNestIndia Admin{% endblock %}
+{% block page_title %}Store overview{% endblock %}
+{% block page_subtitle %}Manage orders, products and store operations.{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="dashboard-toolbar">
+        <nav class="dashboard-periods" aria-label="Reporting period">
+            {% for days in periods %}
+            <a href="?period={{ days }}"{% if period == days %} aria-current="true"{% endif %}>{{ days }} days</a>
+            {% endfor %}
+        </nav>
+        <div class="quick-actions">
+            <a href="{% url 'admin:myapp_category_add' %}">+ Add category</a>
+            <a href="{% url 'admin:myapp_order_add' %}">+ Add order</a>
+            <a href="{% url 'admin:myapp_product_add' %}">+ Add product</a>
+        </div>
+    </div>
+    <div class="kpi-section">
+        <div class="kpi-card"><div class="kpi-content"><p class="kpi-label">Paid revenue · {{ period }} days</p><h2 class="kpi-value">₹{{ paid_revenue|floatformat:2 }}</h2></div></div>
+        <a class="kpi-card" href="{% url 'admin:myapp_order_changelist' %}"><div class="kpi-content"><p class="kpi-label">Orders · {{ period }} days</p><h2 class="kpi-value">{{ orders }}</h2></div></a>
+        <a class="kpi-card" href="{% url 'admin:myapp_product_changelist' %}"><div class="kpi-content"><p class="kpi-label">Active products</p><h2 class="kpi-value">{{ products }}</h2></div></a>
+        <a class="kpi-card" href="{% url 'admin:myapp_contactmessage_changelist' %}?is_resolved__exact=0"><div class="kpi-content"><p class="kpi-label">Open messages</p><h2 class="kpi-value">{{ messages_pending }}</h2></div></a>
+    </div>
+
+
+    <div class="dashboard-columns">
+        <section class="dashboard-panel">
+            <header class="dashboard-panel-header"><h2>Order activity</h2><span>Last 7 days</span></header>
+            <ol class="activity-chart" aria-label="Daily order counts for the past seven days">
+                {% for day, count, height in order_activity %}
+                <li>
+                    <div class="activity-track"><span class="activity-bar" style="--activity-height: {{ height }}%" title="{{ day|date:'d M' }}: {{ count }} orders"></span></div>
+                    <span class="activity-label">{{ day|date:"d M" }}</span><strong>{{ count }}</strong>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+        <section class="dashboard-panel">
+            <header class="dashboard-panel-header"><h2>Orders by status</h2><span>Last {{ period }} days</span></header>
+            <ul class="dashboard-data-list">
+                {% for label, count in orders_by_status %}<li><span>{{ label }}</span><strong>{{ count }}</strong></li>{% endfor %}
+            </ul>
+        </section>
+    </div>
+    <div class="dashboard-columns dashboard-bottom">
+    <section class="dashboard-panel">
+        <header class="dashboard-panel-header"><h2>Recent orders</h2><a href="{% url 'admin:myapp_order_changelist' %}">All orders →</a></header>
+        <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+                <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Total</th></tr></thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td><a href="{% url 'admin:myapp_order_change' order.pk %}">{{ order.order_number }}</a></td>
+                        <td>{{ order.customer_name|default:"—" }}</td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td><span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                        <td>₹{{ order.final_price }}</td>
+                    </tr>
+                    {% empty %}<tr><td colspan="5">No orders yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+        <section class="dashboard-panel">
+            <header class="dashboard-panel-header"><h2>Low stock</h2><span>{{ low_stock_count }} products</span></header>
+            <ul class="dashboard-data-list">
+                {% for product in low_stock_products %}
+                <li><a href="{% url 'admin:myapp_product_restock' product.pk %}">{{ product.name }}</a><strong>{{ product.stock }} left</strong></li>
+                {% empty %}<li>No active products are low on stock.</li>{% endfor %}
+            </ul>
+            <a class="dashboard-panel-link" href="{% url 'admin:myapp_product_changelist' %}">Manage inventory →</a>
+        </section>
+    </div>
+</div>
+{% endblock %}

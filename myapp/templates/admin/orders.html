@@ -1,0 +1,191 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Orders - DripNestIndia Admin{% endblock %}
+{% block page_title %}Orders{% endblock %}
+{% block page_subtitle %}Manage and track all your orders{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <div class="filter-group">
+            <select class="filter-select" id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <select class="filter-select" id="dateFilter">
+                <option value="">All Dates</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+            </select>
+        </div>
+        <div class="filter-group search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" class="filter-search" placeholder="Search order ID or customer...">
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>
+                        <input type="checkbox" class="select-all">
+                    </th>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr class="table-row" data-order-id="{{ order.id }}">
+                    <td>
+                        <input type="checkbox" class="select-item">
+                    </td>
+                    <td class="order-id-cell">
+                        <a href="#" class="order-link">#{{ order.id }}</a>
+                    </td>
+                    <td>
+                        <div class="customer-info">
+                            <p class="customer-name">{{ order.customer_name|default:"Guest" }}</p>
+                            <p class="customer-email">{{ order.customer_email|default:"N/A" }}</p>
+                        </div>
+                    </td>
+                    <td>{{ order.total_items|default:"0" }} items</td>
+                    <td class="amount">₹{{ order.total|default:"0" }}</td>
+                    <td>
+                        <span class="status-badge status-{{ order.status|default:'pending' }}">
+                            {{ order.status|default:"Pending"|title }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="payment-badge {% if order.payment_status == 'paid' %}paid{% else %}pending{% endif %}">
+                            {{ order.payment_status|default:"Pending"|title }}
+                        </span>
+                    </td>
+                    <td class="date">{{ order.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="action-btn" title="More actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="action-menu">
+                                <a href="#" class="action-menu-item">View Details</a>
+                                <a href="#" class="action-menu-item">Mark as Shipped</a>
+                                <a href="#" class="action-menu-item">Print Invoice</a>
+                                <div class="action-menu-divider"></div>
+                                <a href="#" class="action-menu-item delete">Cancel Order</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No orders found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="pagination-btn" disabled>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="pagination-info">Showing 1 to 10 of {{ total_orders|default:"0" }} orders</span>
+        <button class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Order Status Legend -->
+<div class="status-legend">
+    <div class="legend-item">
+        <span class="status-dot pending"></span>
+        <span>Pending - Awaiting processing</span>
+    </div>
+    <div class="legend-item">
+        <span class="status-dot processing"></span>
+        <span>Processing - Being prepared</span>
+    </div>
+    <div class="legend-item">
+        <span class="status-dot shipped"></span>
+        <span>Shipped - In transit</span>
+    </div>
+    <div class="legend-item">
+        <span class="status-dot delivered"></span>
+        <span>Delivered - Completed</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Select all checkbox
+        const selectAll = document.querySelector('.select-all');
+        const selectItems = document.querySelectorAll('.select-item');
+        
+        if (selectAll) {
+            selectAll.addEventListener('change', function() {
+                selectItems.forEach(item => {
+                    item.checked = this.checked;
+                });
+            });
+        }
+
+        // Action menu toggle
+        const actionBtns = document.querySelectorAll('.action-btn');
+        actionBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const menu = this.nextElementSibling;
+                menu.classList.toggle('active');
+            });
+        });
+
+        // Close menus on outside click
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.action-menu.active').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        });
+
+        // Filter functionality
+        const statusFilter = document.getElementById('statusFilter');
+        const dateFilter = document.getElementById('dateFilter');
+        const searchInput = document.querySelector('.filter-search');
+
+        [statusFilter, dateFilter, searchInput].forEach(filter => {
+            if (filter) {
+                filter.addEventListener('change', filterOrders);
+            }
+        });
+
+        function filterOrders() {
+            // Implement filtering logic here
+            console.log('Filtering orders...');
+        }
+    });
+</script>
+{% endblock %}

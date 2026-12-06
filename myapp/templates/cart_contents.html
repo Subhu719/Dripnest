@@ -1,0 +1,103 @@
+  {% if not items %}
+  
+  <div id="cart-empty" class="cart-empty">
+    <div class="cart-empty-icon">🛍️</div>
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added anything yet. Explore our collection and find your drip.</p>
+    <a href="{% url 'myapp:products' %}" class="btn-primary">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Shop Now
+    </a>
+  </div>
+
+  {% else %}
+
+  <div id="cart-content" class="cart-layout">
+
+    <div class="cart-left">
+      <h2>Your Items &nbsp;<span style="font-size:.95rem;font-weight:400;color:var(--text-light);font-family:'Jost',sans-serif;">({{ cart_count }} items)</span></h2>
+      
+      <div id="cart-items">
+
+        {% for item in items %}
+        <div style="display: flex; gap: 20px; border-bottom: 1px solid #eaeaea; padding: 20px 0; align-items: center;">
+          
+          <div style="width: 100px; height: 120px; flex-shrink: 0; background: #f9f9f9; border-radius: 8px; overflow: hidden;">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.image.url }}" alt="{{ item.product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+              <img src="https://via.placeholder.com/100x120?text=No+Image" style="width: 100%; height: 100%; object-fit: cover;">
+            {% endif %}
+          </div>
+          
+          <div style="flex-grow: 1;">
+            {% if not item.available %}<p>Requested quantity unavailable ({{ item.product.stock }} in stock).</p>{% endif %}
+            <h4 style="margin: 0 0 8px 0; font-size: 18px;">{{ item.product.name }}</h4>
+            <p style="margin: 0 0 12px 0; color: #888; font-size: 14px;">₹{{ item.unit_price }} each · {{ item.product.size }}<br><strong>Item total ₹{{ item.total }}</strong></p>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              
+              <form method="post" action="{% url 'myapp:update_cart_quantity' item.product.id %}" class="cart-stepper" data-cart-stepper>
+                {% csrf_token %}
+                <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" aria-label="Decrease quantity of {{ item.product.name }}" {% if item.quantity <= 1 %}disabled{% endif %}>−</button>
+                <output aria-label="Quantity of {{ item.product.name }}">{{ item.quantity }}</output>
+                <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" aria-label="Increase quantity of {{ item.product.name }}" {% if item.quantity >= item.product.stock or not item.product.is_active or item.product.category and not item.product.category.is_active %}disabled{% endif %}>+</button>
+              </form>
+
+            </div>
+            
+            <div style="margin-top: 12px;">
+              <form method="POST" action="{% url 'myapp:remove_from_cart' item.product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" style="background: none; border: none; color: #d81b60; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0;">🗑️ Remove</button>
+              </form>
+            </div>
+            
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="cart-summary-box">
+      <h3>Order Summary</h3>
+
+      <div class="summary-row">
+        <span class="lbl">Subtotal</span>
+        <span class="val" id="subtotal">₹{{ cart_total }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="lbl">Shipping</span>
+        <span class="val" id="shipping">₹{{ shipping_cost }}</span>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span class="val" id="total">₹{{ final_price }}</span>
+      </div>
+
+      {% if can_checkout %}<a href="{% url 'myapp:checkout' %}" class="checkout-cta">
+        Proceed to Checkout →
+      </a>{% else %}<p>Update or remove unavailable items to continue.</p>{% endif %}
+
+      <div class="continue-link" onclick="window.location.href='{% url 'myapp:products' %}'">
+        ← Continue Shopping
+      </div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;">
+        <p style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;font-weight:700;">Accepted Payments</p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--text-mid);background:var(--bg);padding:5px 10px;border-radius:5px;border:1px solid var(--border);font-weight:600;">💵 COD</span>{% if razorpay_available %}<span>Online payment via Razorpay</span>{% endif %}
+        </div>
+      </div>
+
+      <p style="font-size:11px;text-align:center;color:var(--text-light);margin-top:14px;line-height:1.6;">
+        🔒 Secure checkout &nbsp;|&nbsp; 📦 Easy returns &nbsp;|&nbsp; 🚀 Fast delivery
+      </p>
+    </div>
+
+  </div>
+  {% endif %}
+

@@ -1,0 +1,6 @@
+{% if store_contact.instagram_url or store_contact.whatsapp_url %}
+<div class="footer-social">
+  {% if store_contact.instagram_url %}<a href="{{ store_contact.instagram_url }}" aria-label="Instagram" target="_blank" rel="noopener noreferrer">📷</a>{% endif %}
+  {% if store_contact.whatsapp_url %}<a href="{{ store_contact.whatsapp_url }}" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">💬</a>{% endif %}
+</div>
+{% endif %}

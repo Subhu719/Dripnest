@@ -1,0 +1,5 @@
+<a class="floating-cart" href="{% url 'myapp:cart' %}">
+  <span aria-hidden="true">🛒</span>
+  <span>Cart</span>
+  <span class="floating-cart-count" data-cart-count>{{ cart_count|default:"0" }}</span>
+</a>

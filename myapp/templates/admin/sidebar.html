@@ -1,0 +1,37 @@
+<aside class="admin-sidebar" id="dashboard-sidebar">
+    <div class="sidebar-header"><span>Store management</span></div>
+    <nav class="sidebar-nav" aria-label="Admin navigation">
+        <div class="nav-section">
+            <h2 class="nav-section-title">Store</h2>
+            <ul class="nav-list">
+                <li><a class="nav-link{% if request.resolver_match.url_name == 'admin_dashboard' %} active{% endif %}" href="{% url 'myapp:admin_dashboard' %}">Dashboard</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'order' %} active{% endif %}" href="{% url 'admin:myapp_order_changelist' %}">Orders</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'product' %} active{% endif %}" href="{% url 'admin:myapp_product_changelist' %}">Products</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'category' %} active{% endif %}" href="{% url 'admin:myapp_category_changelist' %}">Categories</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'user' %} active{% endif %}" href="{% url 'admin:auth_user_changelist' %}">User accounts</a></li>
+            </ul>
+        </div>
+        <div class="nav-section">
+            <h2 class="nav-section-title">Management</h2>
+            <ul class="nav-list">
+                <li><a class="nav-link{% if opts.model_name == 'coupon' %} active{% endif %}" href="{% url 'admin:myapp_coupon_changelist' %}">Coupons</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'productreview' %} active{% endif %}" href="{% url 'admin:myapp_productreview_changelist' %}">Reviews{% if pending_reviews %}<span class="nav-badge">{{ pending_reviews }}</span>{% endif %}</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'contactmessage' %} active{% endif %}" href="{% url 'admin:myapp_contactmessage_changelist' %}">Contact messages</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'shippingsettings' %} active{% endif %}" href="{% url 'admin:myapp_shippingsettings_changelist' %}">Shipping settings</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'homepagesettings' %} active{% endif %}" href="{% url 'admin:myapp_homepagesettings_changelist' %}">Homepage hero</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'storecontactsettings' %} active{% endif %}" href="{% url 'admin:myapp_storecontactsettings_changelist' %}">Store contact details</a></li>
+            </ul>
+        </div>
+        <div class="nav-section">
+            <h2 class="nav-section-title">Records</h2>
+            <ul class="nav-list">
+                <li><a class="nav-link{% if opts.model_name == 'productimage' %} active{% endif %}" href="{% url 'admin:myapp_productimage_changelist' %}">Product images</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'cart' %} active{% endif %}" href="{% url 'admin:myapp_cart_changelist' %}">Carts</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'cartitem' %} active{% endif %}" href="{% url 'admin:myapp_cartitem_changelist' %}">Cart items</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'orderitem' %} active{% endif %}" href="{% url 'admin:myapp_orderitem_changelist' %}">Order items</a></li>
+                <li><a class="nav-link{% if opts.model_name == 'group' %} active{% endif %}" href="{% url 'admin:auth_group_changelist' %}">User groups</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="sidebar-footer"><a href="{% url 'myapp:home' %}" class="sidebar-footer-link">← View storefront</a></div>
+</aside>

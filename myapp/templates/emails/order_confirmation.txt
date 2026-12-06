@@ -1,0 +1,15 @@
+{% autoescape off %}Hi {{ order.customer_name|default:"there" }},
+
+We received your DripNestIndia order {{ order.order_number }}.
+
+{% for item in order.items.all %}{{ item.product_name }}{% if item.product_size %} ({{ item.product_size }}){% endif %} × {{ item.quantity }} — ₹{{ item.get_total_price }}
+{% endfor %}Shipping: ₹{{ order.shipping_cost }}
+{% if order.discount_amount %}Discount: ₹{{ order.discount_amount }}
+{% endif %}Total: ₹{{ order.final_price }}
+Payment: {{ order.get_payment_method_display }}
+
+To track your delivery, use this order number and your checkout email on the My Orders page.{% if tracking_url %}
+{{ tracking_url }}{% endif %}
+
+DripNestIndia
+{% endautoescape %}

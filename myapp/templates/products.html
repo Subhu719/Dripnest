@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title }}{% endblock %}</title>
+  <meta name="description" content="Shop all DripNestIndia collections — T-shirts, Shirts, Trousers, Combo sets.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{% url 'myapp:home' %}" class="nav-logo">DripNest<span class="accent">India</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'myapp:home' %}">Home</a></li>
+      <li><a href="{% url 'myapp:products' %}">Products</a></li>
+      <li><a href="{% url 'myapp:about' %}">About</a></li>
+      <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+      <li><a href="{% url 'myapp:order_history' %}">My orders</a></li>
+    </ul>
+    <div class="nav-actions">
+      <!-- YAHAN CART ICON KA FIX HAI (Class hata di hai) -->
+      <a href="{% url 'myapp:cart' %}" class="cart-btn" aria-label="Cart" style="position: relative; display: flex; align-items: center;">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span style="position: absolute; top: -8px; right: -12px; background: #d81b60; color: #fff; font-size: 11px; font-weight: bold; height: 18px; min-width: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding: 0 4px;" data-cart-count>{{ cart_count|default:"0" }}</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{% url 'myapp:home' %}">🏠 Home</a>
+  <a href="{% url 'myapp:products' %}">👕 Products</a>
+  <a href="{% url 'myapp:about' %}">✨ About</a>
+  <a href="{% url 'myapp:contact' %}">📞 Contact</a>
+  <!-- YAHAN BHI MOBILE FIX HAI -->
+  <a href="{% url 'myapp:order_history' %}">My orders</a>
+  <a href="{% url 'myapp:cart' %}">🛍️ Cart (<span data-cart-count>{{ cart_count|default:"0" }}</span>)</a>
+</div>
+
+{% include "store_messages.html" %}
+
+<div class="page-content">
+
+  <div class="page-hero">
+    <h1>Our Collection</h1>
+    <p>{{ products.paginator.count }} curated pieces. One aesthetic mission.</p>
+    <div class="breadcrumb">
+      <a href="{% url 'myapp:home' %}">Home</a>
+      <span class="sep">/</span>
+      <span>Products</span>
+    </div>
+  </div>
+
+  <div class="filter-wrap">
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <a href="{% url 'myapp:products' %}" class="filter-tab {% if not selected_category %}active{% endif %}">All Drops</a>
+        {% for category in categories %}
+          <a href="?category={{ category.id }}" class="filter-tab {% if selected_category and selected_category.id == category.id %}active{% endif %}">
+            {{ category.name }}
+          </a>
+        {% endfor %}
+      </div>
+      <div class="filter-count">Showing <strong id="product-count">{{ products.paginator.count }}</strong> products</div>
+    </div>
+
+    <div class="search-bar" style="margin-top: 16px; padding: 0 20px;">
+      <form method="get" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category.id }}">{% endif %}
+        <input
+          type="text" 
+          name="search" 
+          placeholder="Search products..." 
+          value="{{ search_query }}"
+          style="flex: 1 1 200px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px;"
+        >
+        <select name="sort" style="flex: 1 1 150px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px;">
+          <option value="-created_at" {% if sort_by == '-created_at' %}selected{% endif %}>Newest</option>
+          <option value="price" {% if sort_by == 'price' %}selected{% endif %}>Price: Low to High</option>
+          <option value="-price" {% if sort_by == '-price' %}selected{% endif %}>Price: High to Low</option>
+          <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name: A-Z</option>
+        </select>
+        <button type="submit" style="flex: 1 1 100%; padding: 8px 16px; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer;">
+          Search
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="section-wrap" style="padding-top:28px">
+    {% if products %}
+      <div class="products-grid" id="products-grid">
+        {% for product in products %}
+          <div class="product-card" data-category="{{ product.category.name|lower }}">
+            <div class="product-image">
+              {% if product.image %}
+                <img src="{{ product.image.image.url }}" alt="{{ product.name }}" loading="lazy">
+              {% elif product.images.first %}
+                <img src="{{ product.images.all.0.image.url }}" alt="{{ product.name }}" loading="lazy">
+              {% else %}
+                <div style="width: 100%; height: 280px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                  <span style="color: #ccc;">No Image</span>
+                </div>
+              {% endif %}
+
+              {% if product.badge %}
+                <div class="product-badge">{{ product.badge }}</div>
+              {% endif %}
+
+              <div class="product-overlay">
+                <li><a href="{% url 'myapp:product_detail' product.slug %}" class="view-btn">View Details</a></li>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <h3><a href="{% url 'myapp:product_detail' product.slug %}">{{ product.name }}</a></h3>
+              <p class="product-category">{{ product.category.name }}</p>
+              <p class="product-description">{{ product.description|truncatewords:15 }}</p>
+
+              <div class="product-price">
+                <span class="price-current">₹{{ product.get_display_price }}</span>
+                {% if product.original_price and product.original_price > product.get_display_price %}
+                <span class="price-original">₹{{ product.original_price }}</span>
+                {% elif product.discount_price != None and product.price > product.discount_price %}
+                <span class="price-original">₹{{ product.price }}</span>
+                {% endif %}
+              </div>
+
+              <div class="stock-status">
+                {% if product.stock > 20 %}
+                  <span style="color: #22c55e;">✓ In Stock</span>
+                {% elif product.stock > 0 %}
+                  <span style="color: #f97316;">⚠ Low Stock ({{ product.stock }})</span>
+                {% else %}
+                  <span style="color: #ef4444;">✗ Out of Stock</span>
+                {% endif %}
+              </div>
+
+              {% include "add_to_cart.html" %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if products.has_other_pages %}
+        <div style="display: flex; justify-content: center; gap: 8px; margin-top: 32px; margin-bottom: 32px;">
+          {% if products.has_previous %}
+            <a href="?page=1{% if search_query %}&search={{ search_query|urlencode }}{% endif %}&sort={{ sort_by|urlencode }}{% if selected_category %}&category={{ selected_category.id }}{% endif %}" class="pagination-btn">« First</a>
+            <a href="?page={{ products.previous_page_number }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}&sort={{ sort_by|urlencode }}{% if selected_category %}&category={{ selected_category.id }}{% endif %}" class="pagination-btn">‹ Previous</a>
+          {% endif %}
+
+          <span style="padding: 8px 12px;">
+            Page {{ products.number }} of {{ products.paginator.num_pages }}
+          </span>
+
+          {% if products.has_next %}
+            <a href="?page={{ products.next_page_number }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}&sort={{ sort_by|urlencode }}{% if selected_category %}&category={{ selected_category.id }}{% endif %}" class="pagination-btn">Next ›</a>
+            <a href="?page={{ products.paginator.num_pages }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}&sort={{ sort_by|urlencode }}{% if selected_category %}&category={{ selected_category.id }}{% endif %}" class="pagination-btn">Last »</a>
+          {% endif %}
+        </div>
+      {% endif %} 
+    {% else %}
+      <div style="text-align: center; padding: 40px; color: #666;">
+        <h3>No products found</h3>
+        <p>Try adjusting your search or filters</p>
+        <a href="{% url 'myapp:products' %}" class="add-to-cart-btn" style="display: inline-block; margin-top: 16px;">View All Products</a>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'myapp:home' %}" class="footer-logo">DripNest<span class="accent">India</span></a>
+        <p class="footer-desc">Aesthetic fashion for those who wear their identity. Premium fits, Indian hearts.</p>
+        {% include "store_social.html" %}
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="{% url 'myapp:home' %}">Home</a></li>
+          <li><a href="{% url 'myapp:products' %}">All Products</a></li>
+          <li><a href="{% url 'myapp:about' %}">About Us</a></li>
+          <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          {% for category in categories %}
+            <li><a href="{% url 'myapp:products' %}?category={{ category.id }}">{{ category.name }}</a></li>
+          {% empty %}
+            <li><a href="{% url 'myapp:products' %}">All Products</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        {% include "store_footer_contact.html" %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DripNestIndia. All rights reserved.</p>
+      <div class="footer-bottom-links">{% include "policy_links.html" %}</div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/add_to_cart.js' %}"></script>
+{% include "floating_cart.html" %}
+</body>
+</html>

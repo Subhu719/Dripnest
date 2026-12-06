@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | DripNest Admin{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/store_admin.css' %}">{% endblock %}
+{% block header %}
+  {% if has_permission %}
+    {% include "admin/navbar.html" %}
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a class="admin-brand" href="{% url 'myapp:admin_dashboard' %}"><span aria-hidden="true">DN</span> DripNest <small>Admin</small></a></div>
+{% endblock %}
+{% block nav-sidebar %}
+  {% if has_permission %}{% include "admin/sidebar.html" %}{% endif %}
+{% endblock %}
+{% block extrabody %}
+  {{ block.super }}
+  {% if has_permission and not is_popup %}<script src="{% static 'js/store_dashboard.js' %}"></script>{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'myapp:admin_dashboard' %}">Dashboard</a> › <a href="{% url 'admin:myapp_product_changelist' %}">Products</a> › Restock</div>
+{% endblock %}
+{% block content %}
+<p><strong>{{ product.sku }}</strong> · {{ product.stock }} units currently in stock</p>
+<form method="post" class="manual-order">
+  {% csrf_token %}
+  <fieldset class="module aligned">
+    <h2>Inventory</h2>
+    <div class="manual-fields">{{ form.as_div }}</div>
+  </fieldset>
+  <div class="submit-row">
+    <a href="{% url 'admin:myapp_product_changelist' %}">Cancel</a>
+    <input type="submit" class="default" value="Add to stock">
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,302 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Settings - DripNestIndia Admin{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_subtitle %}Configure your store settings and preferences{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <div class="settings-sidebar">
+        <nav class="settings-nav">
+            <a href="#general" class="settings-link active">
+                <i class="fas fa-cog"></i>
+                General Settings
+            </a>
+            <a href="#shipping" class="settings-link">
+                <i class="fas fa-truck"></i>
+                Shipping Settings
+            </a>
+            <a href="#payment" class="settings-link">
+                <i class="fas fa-credit-card"></i>
+                Payment Methods
+            </a>
+            <a href="#email" class="settings-link">
+                <i class="fas fa-envelope"></i>
+                Email Settings
+            </a>
+            <a href="#security" class="settings-link">
+                <i class="fas fa-shield-alt"></i>
+                Security
+            </a>
+        </nav>
+    </div>
+
+    <div class="settings-content">
+        <!-- General Settings -->
+        <section class="settings-section" id="general">
+            <div class="section-header">
+                <h2>General Settings</h2>
+            </div>
+            <form class="settings-form">
+                <div class="form-group">
+                    <label>Store Name</label>
+                    <input type="text" value="DripNestIndia" required>
+                </div>
+                <div class="form-group">
+                    <label>Store Email</label>
+                    <input type="email" value="hello@dripnestindia.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Store Phone</label>
+                    <input type="tel" value="+91 9876543210">
+                </div>
+                <div class="form-group">
+                    <label>Store Address</label>
+                    <textarea rows="3">123 Fashion Street, Mumbai, India</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Store Currency</label>
+                    <select>
+                        <option value="INR" selected>Indian Rupee (₹)</option>
+                        <option value="USD">US Dollar ($)</option>
+                        <option value="EUR">Euro (€)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Timezone</label>
+                    <select>
+                        <option value="IST" selected>India Standard Time (IST)</option>
+                        <option value="UTC">Coordinated Universal Time (UTC)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </section>
+
+        <!-- Shipping Settings -->
+        <section class="settings-section" id="shipping">
+            <div class="section-header">
+                <h2>Shipping Settings</h2>
+            </div>
+            <form class="settings-form">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Enable Free Shipping
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Free Shipping Threshold</label>
+                    <input type="number" value="500" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Standard Shipping Cost</label>
+                    <input type="number" value="50" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Express Shipping Cost</label>
+                    <input type="number" value="100" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Shipping Handling Time (Days)</label>
+                    <input type="number" value="2">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </section>
+
+        <!-- Payment Methods -->
+        <section class="settings-section" id="payment">
+            <div class="section-header">
+                <h2>Payment Methods</h2>
+            </div>
+            <div class="payment-methods-list">
+                <div class="payment-method-item">
+                    <div class="method-info">
+                        <div class="method-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="method-details">
+                            <h4>Credit Card</h4>
+                            <p>Accept Visa, Mastercard, and American Express</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="payment-method-item">
+                    <div class="method-info">
+                        <div class="method-icon">
+                            <i class="fab fa-cc-paypal"></i>
+                        </div>
+                        <div class="method-details">
+                            <h4>PayPal</h4>
+                            <p>PayPal digital wallet and direct payments</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="payment-method-item">
+                    <div class="method-info">
+                        <div class="method-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="method-details">
+                            <h4>Mobile Wallets</h4>
+                            <p>Google Pay, Apple Pay, Samsung Pay</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="payment-method-item">
+                    <div class="method-info">
+                        <div class="method-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <div class="method-details">
+                            <h4>Bank Transfer</h4>
+                            <p>Direct bank transfer and NEFT/RTGS</p>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Settings -->
+        <section class="settings-section" id="email">
+            <div class="section-header">
+                <h2>Email Settings</h2>
+            </div>
+            <form class="settings-form">
+                <div class="form-group">
+                    <label>SMTP Server</label>
+                    <input type="text" value="smtp.gmail.com">
+                </div>
+                <div class="form-group">
+                    <label>SMTP Port</label>
+                    <input type="number" value="587">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" value="noreply@dripnestindia.com">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Send Order Confirmations
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Send Shipping Notifications
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Send Promotional Emails
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </section>
+
+        <!-- Security -->
+        <section class="settings-section" id="security">
+            <div class="section-header">
+                <h2>Security Settings</h2>
+            </div>
+            <form class="settings-form">
+                <div class="form-group">
+                    <label>Two-Factor Authentication</label>
+                    <div class="security-option">
+                        <div class="option-info">
+                            <p>Enable 2FA for added security</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Change Password</label>
+                    <input type="password" placeholder="Current Password">
+                    <input type="password" placeholder="New Password">
+                    <input type="password" placeholder="Confirm Password">
+                </div>
+
+                <div class="form-group">
+                    <label>API Keys</label>
+                    <div class="api-key-item">
+                        <input type="text" value="sk_live_xxxxxxxxxxxx" readonly>
+                        <button type="button" class="btn btn-secondary">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Settings navigation
+        const settingsLinks = document.querySelectorAll('.settings-link');
+        const settingsSections = document.querySelectorAll('.settings-section');
+
+        settingsLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active from all links and sections
+                settingsLinks.forEach(l => l.classList.remove('active'));
+                settingsSections.forEach(s => s.style.display = 'none');
+
+                // Add active to clicked link
+                this.classList.add('active');
+
+                // Show corresponding section
+                const targetId = this.getAttribute('href').substring(1);
+                document.getElementById(targetId).style.display = 'block';
+            });
+        });
+
+        // Hide all sections except first
+        settingsSections.forEach((section, index) => {
+            section.style.display = index === 0 ? 'block' : 'none';
+        });
+
+        // Toggle switches
+        const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+        toggleSwitches.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                console.log('Toggle changed:', this.checked);
+            });
+        });
+    });
+</script>
+{% endblock %}

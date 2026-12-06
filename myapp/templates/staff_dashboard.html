@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Administration</a> › Store overview</div>{% endblock %}
+{% block content %}
+<h1>Store overview</h1>
+<ul>
+  <li><a href="{% url 'admin:myapp_order_changelist' %}">Orders</a> ({{ orders }})</li>
+  <li><a href="{% url 'admin:myapp_product_changelist' %}">Products</a> ({{ products }})</li>
+  <li><a href="{% url 'admin:myapp_category_changelist' %}">Categories</a></li>
+  <li><a href="{% url 'admin:myapp_contactmessage_changelist' %}">Unresolved messages</a> ({{ messages_pending }})</li>
+  <li><a href="{% url 'admin:myapp_coupon_changelist' %}">Coupons</a></li>
+  <li><a href="{% url 'admin:myapp_productreview_changelist' %}">Product reviews</a></li>
+  <li><a href="{% url 'admin:myapp_shippingsettings_changelist' %}">Shipping settings</a></li>
+  <li>Paid revenue ₹{{ paid_revenue }}</li>
+</ul>
+<h2>Orders by status</h2>
+<ul>{% for row in orders_by_status %}<li>{{ row.status|title }} ({{ row.count }})</li>{% empty %}<li>No orders yet.</li>{% endfor %}</ul>
+<h2>Recent orders</h2>
+<ul>
+  {% for order in recent_orders %}
+  <li><a href="{% url 'admin:myapp_order_change' order.pk %}">{{ order.order_number }}</a> · {{ order.get_status_display }} · ₹{{ order.final_price }}</li>
+  {% empty %}<li>No orders yet.</li>{% endfor %}
+</ul>
+{% endblock %}

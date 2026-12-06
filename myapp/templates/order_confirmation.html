@@ -1,0 +1,63 @@
+{% extends "orders_base.html" %}
+{% load static %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<header class="page-hero">
+  <h1>Order details</h1>
+  <p class="order-hero-ref">{{ order.order_number }}</p>
+  <div class="breadcrumb"><a href="{% url 'myapp:order_history' %}">My Orders</a><span class="sep">/</span><span>Order details</span></div>
+</header>
+<div class="section-wrap order-detail-wrap">
+  {% include "store_messages.html" %}
+  <section class="order-card order-tracking-card" aria-labelledby="tracking-heading">
+    <header class="order-card-header">
+      <h2 id="tracking-heading">Order progress</h2>
+      {% include "order_status.html" %}
+    </header>
+    {% include "order_tracking.html" %}
+    <p>Keep your order number and checkout email to track this order from another device.</p>
+  </section>
+  <div class="commerce-grid">
+    <section class="order-card">
+      <h2>Delivery details</h2>
+      <p>{{ order.customer_name }}<br>{{ order.shipping_address|linebreaksbr }}<br>{{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+      <p>{{ order.phone }}<br>{{ order.customer_email }}</p>
+    </section>
+    <section class="cart-summary-box order-card">
+      <h2>Order summary</h2>
+      {% for item in order.items.all %}
+      <div class="summary-row"><span>{{ item.product_name }} {% if item.product_size %}({{ item.product_size }}){% endif %} × {{ item.quantity }}</span><span>₹{{ item.get_total_price }}</span></div>
+      {% if order.status == "delivered" and item.product_id %}
+        {% if item.review %}<p>Review submitted.</p>
+        {% else %}
+        <details>
+          <summary>Review {{ item.product_name }}</summary>
+          <form class="commerce-fields" method="post" action="{% url 'myapp:submit_review' order.pk item.pk %}">
+            {% csrf_token %}
+            {% if token %}<input type="hidden" name="token" value="{{ token }}">{% endif %}
+            {{ review_form.as_div }}
+            <button type="submit">Submit review</button>
+          </form>
+        </details>
+        {% endif %}
+      {% endif %}
+      {% endfor %}
+      <div class="summary-divider"></div>
+      <div class="summary-row"><span>Shipping</span><span>₹{{ order.shipping_cost }}</span></div>
+      {% if order.discount_amount %}<div class="summary-row"><span>Discount</span><span>−₹{{ order.discount_amount }}</span></div>{% endif %}
+      <div class="summary-total"><span>Total</span><span>₹{{ order.final_price }}</span></div>
+      {% if online_payment_available %}
+      <form method="post" class="razorpay-payment" data-verify-url="{% url 'myapp:payment_verify' order.pk %}" action="{% url 'myapp:payment_start' order.pk %}">
+        {% csrf_token %}
+        {% if token %}<input type="hidden" name="token" value="{{ token }}">{% endif %}
+        <button type="submit" class="btn-primary">Pay ₹{{ order.final_price }}</button>
+        <p data-payment-status role="status"></p>
+      </form>
+      <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+      <script src="{% static 'js/razorpay_checkout.js' %}" defer></script>
+      {% endif %}
+      <p>{{ order.get_payment_method_display }} · {% if order.is_paid %}Paid{% else %}Payment pending{% endif %}</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

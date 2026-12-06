@@ -1,0 +1,36 @@
+{% extends "orders_base.html" %}
+{% block title %}{{ policy_title }}{% endblock %}
+{% block page_class %}store-policy-page{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>{{ policy_title }}</h1></header>
+<div class="commerce-shell">
+  <article class="commerce-panel store-policy">
+    {% if policy == 'privacy' %}
+      <h2>What we collect</h2>
+      <p>At checkout we collect your name, email, phone number, delivery address and order details. The contact form stores what you submit so we can respond to your request.</p>
+      <h2>How we use your information</h2>
+      <p>We use order information to fulfill your order, support order tracking, contact you about your purchase and handle returns and exchanges. Delivery partners receive the information needed to deliver your order.</p>
+      <h2>Shopping session</h2>
+      <p>Session cookies let the site remember your cart, keep your checkout session available and show orders associated with your browser.</p>
+      <h2>Privacy questions</h2>
+      <p>Use the <a href="{% url 'myapp:contact' %}">contact form</a> to ask about your information.</p>
+    {% elif policy == 'terms' %}
+      <h2>Placing an order</h2>
+      <p>Checkout shows your items, shipping, any coupon applied and the final total in Indian rupees. Please check the quantity, size and delivery details before placing your order. The store checks product availability when you submit the order.</p>
+      <h2>Payment and updates</h2>
+      <p>Cash on Delivery is available.{% if razorpay_available %} Online payments are handled by Razorpay.{% endif %} Keep your confirmation number to check progress on <a href="{% url 'myapp:order_history' %}">My Orders</a>.</p>
+      <h2>Changes and support</h2>
+      <p>To request a change or cancellation, <a href="{% url 'myapp:contact' %}">contact support</a> with your order number as soon as possible. See the <a href="{% url 'myapp:store_policy' 'returns' %}">returns and exchanges page</a> for delivered orders.</p>
+    {% elif policy == 'shipping' %}
+      <h2>Shipping charges</h2>
+      <p>We ship within India. Standard shipping is ₹{{ shipping_rules.fee|floatformat:"-2" }}. Orders above ₹{{ shipping_rules.free_above|floatformat:"-2" }} qualify for free shipping. Your shipping cost appears in checkout before you place the order.</p>
+      <h2>Delivery progress</h2>
+      <p>See your order status on <a href="{% url 'myapp:order_history' %}">My Orders</a>. Courier information appears there once it is available. Delivery timing depends on the destination and courier.</p>
+    {% elif policy == 'returns' %}
+      <h2>Request a return or exchange</h2>
+      <p>Contact us within 7 days of delivery to request a return or exchange. Items must be unused and in their original packaging.</p>
+      <p>Use the <a href="{% url 'myapp:contact' %}">contact form</a> and include your order number, the item and the reason for the request. Our team will provide the next steps.</p>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

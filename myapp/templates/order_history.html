@@ -1,0 +1,73 @@
+{% extends "orders_base.html" %}
+{% block content %}
+<header class="page-hero">
+  <h1>My Orders</h1>
+  <p>View your orders and track deliveries.</p>
+  <div class="breadcrumb"><a href="{% url 'myapp:home' %}">Home</a><span class="sep">/</span><span>My Orders</span></div>
+</header>
+<div class="section-wrap orders-layout">
+  <section aria-labelledby="history-heading">
+    <h2 id="history-heading">Order history</h2>
+    <div class="orders-list">
+      {% for order, token in orders %}
+      <article class="order-card">
+        <header class="order-card-header">
+          <div>
+            <time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:"d M Y" }}</time>
+            <h3>{{ order.order_number }}</h3>
+          </div>
+          {% include "order_status.html" %}
+        </header>
+        <ul class="order-item-list">
+          {% for item in order.items.all|slice:":3" %}<li>{{ item.product_name }} × {{ item.quantity }}</li>{% endfor %}
+          {% if order.items.count > 3 %}<li>And {{ order.items.count|add:"-3" }} more</li>{% endif %}
+        </ul>
+        <div class="order-card-actions">
+          <div><span>Order total</span><strong>₹{{ order.final_price }}</strong></div>
+          {% if token %}
+          <a class="btn-outline" href="{% url 'myapp:order_confirmation' order.id token %}">View &amp; track</a>
+          {% else %}
+          <a class="btn-outline" href="{% url 'myapp:order_confirmation' order.id %}">View &amp; track</a>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="order-card order-empty">
+        <h3>No orders to show</h3>
+        <p>If you ordered on another device, use your order number and checkout email to track it.</p>
+        <a href="{% url 'myapp:products' %}" class="btn-outline">Browse products</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% if page.has_other_pages %}
+    <nav class="order-pagination" aria-label="Order history pages">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
+
+  <aside aria-labelledby="lookup-heading">
+    <section class="order-card">
+      <h2 id="lookup-heading">Track an order</h2>
+      <p>Enter the order number from your confirmation and the email used at checkout.</p>
+      <form method="post" action="{% url 'myapp:order_history' %}#lookup-heading" class="commerce-fields order-lookup">
+        {% csrf_token %}
+        {{ tracking_form.as_div }}
+        <button type="submit" class="btn-primary">Track order</button>
+      </form>
+    </section>
+    {% if tracked_order %}
+    <section class="order-card order-lookup-result" aria-label="Tracking result">
+      <header class="order-card-header">
+        <h3>{{ tracked_order.order_number }}</h3>
+        {% include "order_status.html" with order=tracked_order %}
+      </header>
+      {% include "order_tracking.html" with order=tracked_order steps=tracked_steps %}
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+

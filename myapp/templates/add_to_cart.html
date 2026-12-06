@@ -1,0 +1,16 @@
+{% if product.stock > 0 %}
+<form method="post" action="{% url 'myapp:add_to_cart' product.id %}" class="product-cart-form" data-add-to-cart>
+  {% csrf_token %}
+  <label class="store-quantity">Qty
+    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
+  </label>
+  <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+  <div class="purchase-actions">
+    <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+    <button type="submit" class="buy-now-btn" formaction="{% url 'myapp:buy_now' product.id %}">Buy Now</button>
+  </div>
+</form>
+<p class="cart-feedback" data-cart-feedback role="status"></p>
+{% else %}
+<button type="button" class="add-to-cart-btn" disabled>Out of Stock</button>
+{% endif %}

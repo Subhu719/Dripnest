@@ -1,0 +1,66 @@
+.checkout-hero { padding: 14px 12px 12px; }
+.checkout-hero h1 { margin-bottom: 2px; font-size: clamp(1.65rem, 3.2vw, 2.25rem); }
+.checkout-hero .breadcrumb { margin-top: 4px; }
+.checkout-wrap { max-width: 1024px; margin-inline: auto; padding: clamp(10px, 2vw, 20px) clamp(10px, 2vw, 18px) 40px; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(10px, 2vw, 18px); align-items: start; }
+.checkout-card { min-width: 0; padding: clamp(12px, 2vw, 18px); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.checkout-card h2 { font-size: clamp(1.25rem, 2.25vw, 1.55rem); margin-bottom: 9px; }
+.checkout-fields { display: grid; gap: 8px; }
+.checkout-field { display: grid; grid-template-columns: minmax(6rem, 27%) minmax(0, 1fr); gap: 3px 8px; align-items: start; }
+.checkout-field label, .checkout-coupon label { display: block; font-size: .875rem; line-height: 1.35; font-weight: 600; }
+.checkout-field label { padding-top: 9px; }
+.checkout-field .errorlist { grid-column: 2; }
+.checkout-coupon label { margin-bottom: 2px; }
+.checkout-field input, .checkout-field textarea, .checkout-coupon input {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--border, #d4cbc3);
+  border-radius: 6px;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text-dark);
+  min-width: 0;
+  padding: 6px 8px;
+  line-height: 1.3;
+  min-height: 38px;
+  font-size: 1rem;
+}
+.checkout-field textarea { resize: vertical; min-height: 54px; height: 58px; }
+.checkout-field input:focus, .checkout-field textarea:focus, .checkout-coupon input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.checkout-field [aria-invalid="true"] { border-color: #a41d32; }
+.checkout-items { list-style: none; margin: 0 0 5px; padding: 0; }
+.checkout-items li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 7px; align-items: center; border-bottom: 1px solid var(--border); padding-block: 5px; }
+.checkout-item-image { display: grid; place-items: center; height: 42px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.checkout-item-image img { width: 100%; height: 100%; object-fit: cover; }
+.checkout-item-description { display: grid; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.35; }
+.checkout-item-description > span, .checkout-payment p { color: var(--text-mid); font-size: .85rem; }
+.checkout-amount { white-space: nowrap; font-size: .875rem; }
+.checkout-summary .summary-row { gap: 8px; padding-block: 3px; }
+.checkout-summary .summary-total { gap: 8px; padding-block: 7px; border-top: 1px solid var(--border); }
+.checkout-payment { padding: 6px 9px; border-radius: 6px; background: var(--bg); font-size: .9rem; line-height: 1.35; }
+.checkout-summary .checkout-cta { margin-top: 8px; padding: 8px 12px; min-height: 44px; }
+.checkout-coupon { display: grid; margin-top: 8px; gap: 3px; }
+.checkout-coupon-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.checkout-coupon-controls button { padding: 5px 10px; min-height: 38px; }
+.checkout-error, .checkout-card .errorlist { color: #a41d32; font-size: .875rem; list-style: none; margin-block: 3px; }
+
+@media (max-width: 700px) {
+  .checkout-wrap { max-width: 560px; padding-bottom: 58px; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); }
+  .checkout-field input, .checkout-coupon input, .checkout-coupon-controls button { min-height: 42px; }
+}
+
+@media (max-width: 420px) {
+  .checkout-field { grid-template-columns: minmax(0, 1fr); }
+  .checkout-field label { padding-top: 0; }
+  .checkout-field .errorlist { grid-column: 1; }
+}
+
+.checkout-payment-options { border: 0; display: grid; gap: 4px; min-width: 0; }
+.checkout-payment-options label { display: flex; align-items: center; gap: 7px; min-height: 25px; }
+.checkout-payment-options label:has(:disabled) { color: var(--text-mid); }
+.checkout-payment-options p { margin-inline-start: 19px; }
+.checkout-payment-options legend { font-weight: 700; margin-bottom: 3px; }
+.checkout-payment-options input { accent-color: var(--accent); }

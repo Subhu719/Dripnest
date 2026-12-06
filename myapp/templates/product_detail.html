@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - DripNest India</title>
+    
+    <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+    <div class="product-detail-container">
+        <div class="breadcrumb">
+            <a href="{% url 'myapp:home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'myapp:products' %}">Products</a> · <a href="{% url 'myapp:cart' %}">Cart (<span data-cart-count>{{ cart_count }}</span>)</a>
+            <span>/</span>
+            <span>{{ product.name }}</span>
+        </div>
+
+        <div class="product-main">
+            
+            <div class="product-images">
+                <div class="main-image-wrapper">
+                    {% if product.image %}
+                        <img src="{{ product.image.image.url }}" alt="{{ product.name }}" id="mainProductImage" class="main-product-image">
+                    {% else %}
+                        <img src="https://via.placeholder.com/600x600?text=No+Image" alt="No image" id="mainProductImage" class="main-product-image">
+                    {% endif %}
+                </div>
+
+                {% if images %}
+                <div class="image-thumbnails">
+                    {% for img in images %}
+                        <div class="thumbnail-item" data-image="{{ img.image.url }}" role="button" tabindex="0">
+                            <img src="{{ img.image.url }}" alt="{{ img.alt_text }}" class="thumbnail-img">
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="product-details">
+                <div class="category-badge">{{ product.category.name|upper }}</div>
+                <h1 class="product-title">{{ product.name }}</h1>
+                {% include "store_messages.html" %}
+
+                <div class="price-section">
+                    <div class="current-price">₹{{ product.get_display_price }}</div>
+                    {% if product.original_price and product.original_price > product.get_display_price %}
+                    <div class="original-price">₹{{ product.original_price }}</div>
+                    {% elif product.discount_price != None and product.price > product.discount_price %}
+                    <div class="original-price">₹{{ product.price }}</div>
+                    {% endif %}
+                </div>
+                <div class="product-specs">
+                    <div class="spec-row"><span class="spec-label">Size</span><span class="spec-value">{{ product.get_size_display }}</span></div>
+                    {% if product.color %}<div class="spec-row"><span class="spec-label">Color</span><span class="spec-value">{{ product.color }}</span></div>{% endif %}
+                    {% if product.material %}<div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">{{ product.material }}</span></div>{% endif %}
+                </div>
+                <div class="product-description">
+                    {{ product.description|linebreaks }}
+                </div>
+
+                {% if product.stock > 0 %}
+                <form method="post" action="{% url 'myapp:add_to_cart' product.id %}" class="purchase-section" data-add-to-cart>
+                    {% csrf_token %}
+                    <input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+                    <div class="quantity-selector">
+                        <button type="button" id="decreaseQty" class="qty-btn" aria-label="Decrease quantity">−</button>
+                        <input type="number" id="productQuantity" name="quantity" value="1" min="1" max="{{ product.stock }}" required aria-label="Quantity" class="qty-input">
+                        <button type="button" id="increaseQty" class="qty-btn" aria-label="Increase quantity">+</button>
+                    </div>
+                    <div class="purchase-actions">
+                        <button type="submit" class="btn-add-to-cart">Add to Cart</button>
+                        <button type="submit" class="buy-now-btn" formaction="{% url 'myapp:buy_now' product.id %}">Buy Now</button>
+                    </div>
+                </form>
+                <p class="cart-feedback" data-cart-feedback role="status"></p>
+                {% else %}<p>Out of stock</p>{% endif %}
+
+                <div class="shipping-info">
+                    <div class="info-item">
+                        <span class="info-icon">🚚</span>
+                        <div>
+                            <div class="info-title">Free Delivery</div>
+                            <div class="info-text">On orders above ₹{{ shipping_rules.free_above|floatformat:"-2" }}</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">↩️</span>
+                        <div>
+                            <div class="info-title">Easy Returns</div>
+                            <div class="info-text"><a href="{% url 'myapp:contact' %}">Contact us for returns</a></div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🔒</span>
+                        <div>
+                            <div class="info-title">Cash on Delivery</div>
+                            <div class="info-text">Pay when your order arrives.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="commerce-panel">
+            <h2>Verified customer reviews</h2>
+            {% for review in reviews %}
+            <article><strong>{{ review.rating }}/5</strong><p>{{ review.comment|linebreaksbr }}</p></article>
+            {% empty %}<p>No reviews yet.</p>{% endfor %}
+        </section>
+        <div class="related-products-section">
+            <div class="section-header">
+                <h2>You Might Like</h2>
+                <p class="section-subtitle">Similar styles from our collection</p>
+            </div>
+
+            <div class="related-products-grid">
+                {% for rel_product in related_products %}
+                    <div class="product-card">
+                        <div class="card-image-wrapper">
+                            {% if rel_product.image %}
+                                <img src="{{ rel_product.image.image.url }}" alt="{{ rel_product.name }}" class="card-image">
+                            {% else %}
+                                <img src="https://via.placeholder.com/250x350?text=No+Image" alt="No image" class="card-image">
+                            {% endif %}
+                            {% if rel_product.discount_price %}
+                                <div class="card-discount">SALE</div>
+                            {% endif %}
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">{{ rel_product.name }}</h3>
+                            <div class="card-price">
+                                <span class="price-current">₹{{ rel_product.get_display_price }}</span>
+                                {% if rel_product.discount_price %}
+                                    <span class="price-original">₹{{ rel_product.discount_price }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'myapp:product_detail' rel_product.slug %}" class="card-link">VIEW PRODUCT</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p style="grid-column: 1/-1; text-align: center; color: #999; padding: 40px;">No related products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/product_detail.js' %}"></script>
+    <script src="{% static 'js/add_to_cart.js' %}"></script>
+{% include "floating_cart.html" %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+<p><a href="{% url 'myapp:contact' %}">Contact support</a></p>
+{% if store_contact.phone %}<p><a href="tel:{{ store_contact.phone }}">{{ store_contact.phone }}</a></p>{% endif %}
+{% if store_contact.email %}<p><a href="mailto:{{ store_contact.email }}">{{ store_contact.email }}</a></p>{% endif %}
+{% if store_contact.business_address %}<p>{{ store_contact.business_address|linebreaksbr }}</p>{% endif %}
+{% if store_contact.support_hours %}<p>{{ store_contact.support_hours }}</p>{% endif %}

@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'myapp:admin_dashboard' %}">Dashboard</a> › <a href="{% url 'admin:myapp_order_changelist' %}">Orders</a> › Add order</div>
+{% endblock %}
+{% block content %}
+<form method="post" class="manual-order">
+  {% csrf_token %}
+  <fieldset class="module aligned"><h2>Delivery details</h2><div class="manual-fields">{{ form.as_div }}</div></fieldset>
+  <fieldset class="module aligned">
+    <h2>Products</h2>
+    {{ lines.management_form }}
+    {{ lines.non_form_errors }}
+    {% for line in lines %}
+      <div class="manual-line"{% if not forloop.first and not line.has_changed and not line.errors %} hidden{% endif %}>{{ line.as_div }}</div>
+    {% endfor %}
+    <button type="button" id="add-order-line">Add another product</button>
+    <noscript><style>.manual-line[hidden] { display: flex; }</style></noscript>
+  </fieldset>
+  <p>Product prices, inventory and shipping charges are calculated from the store database.</p>
+  <div class="submit-row"><input type="submit" class="default" value="Create COD order"></div>
+</form>
+<script src="{% load static %}{% static 'js/manual_order.js' %}"></script>
+{% endblock %}

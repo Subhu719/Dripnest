@@ -1,0 +1,220 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Coupons - DripNestIndia Admin{% endblock %}
+{% block page_title %}Coupons{% endblock %}
+{% block page_subtitle %}Manage discount coupons and offers{% endblock %}
+
+{% block content %}
+<div class="coupons-container">
+    <!-- Top Actions -->
+    <div class="top-actions">
+        <button class="btn btn-primary" id="addCouponBtn">
+            <i class="fas fa-plus"></i>
+            Create Coupon
+        </button>
+        <button class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Export
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <select class="filter-select">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="expired">Expired</option>
+        </select>
+        <div class="filter-group search-group">
+            <i class="fas fa-search"></i>
+            <input type="text" class="filter-search" placeholder="Search by coupon code...">
+        </div>
+    </div>
+
+    <!-- Coupons Table -->
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>Type</th>
+                    <th>Uses</th>
+                    <th>Limit</th>
+                    <th>Valid Until</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for coupon in coupons %}
+                <tr class="table-row">
+                    <td>
+                        <div class="coupon-code">
+                            <span class="code-badge">{{ coupon.code }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        {% if coupon.discount_type == 'percentage' %}
+                            {{ coupon.discount_value }}%
+                        {% else %}
+                            ₹{{ coupon.discount_value }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="type-badge {% if coupon.discount_type == 'percentage' %}percentage{% else %}fixed{% endif %}">
+                            {{ coupon.discount_type|title }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="uses-count">{{ coupon.used_count|default:"0" }}</span>
+                    </td>
+                    <td>
+                        {% if coupon.usage_limit %}
+                            {{ coupon.usage_limit }}
+                        {% else %}
+                            <span class="unlimited">Unlimited</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ coupon.expiry_date|date:"M d, Y" }}</td>
+                    <td>
+                        <span class="status-badge {% if coupon.is_active %}status-active{% else %}status-inactive{% endif %}">
+                            {% if coupon.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="action-btn" title="More actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="action-menu">
+                                <a href="#" class="action-menu-item">Edit</a>
+                                <a href="#" class="action-menu-item">View Stats</a>
+                                <div class="action-menu-divider"></div>
+                                <a href="#" class="action-menu-item delete">Delete</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <i class="fas fa-ticket-alt"></i>
+                        <p>No coupons found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="pagination-btn" disabled>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="pagination-info">Showing 1 to 10 of {{ total_coupons|default:"0" }} coupons</span>
+        <button class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Create Coupon Modal -->
+<div class="modal" id="createCouponModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New Coupon</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form class="modal-form">
+            <div class="form-group">
+                <label>Coupon Code</label>
+                <input type="text" placeholder="e.g., SUMMER20" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Discount Type</label>
+                    <select required>
+                        <option value="">Select type</option>
+                        <option value="percentage">Percentage (%)</option>
+                        <option value="fixed">Fixed Amount (₹)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Discount Value</label>
+                    <input type="number" placeholder="e.g., 20" step="0.01" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" required>
+            </div>
+            <div class="form-group">
+                <label>Usage Limit (Optional)</label>
+                <input type="number" placeholder="Leave blank for unlimited">
+            </div>
+            <div class="form-group">
+                <label>Minimum Purchase Amount (Optional)</label>
+                <input type="number" placeholder="₹0.00" step="0.01">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelCouponBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Coupon</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Create Coupon Modal
+        const addCouponBtn = document.getElementById('addCouponBtn');
+        const createCouponModal = document.getElementById('createCouponModal');
+        const cancelCouponBtn = document.getElementById('cancelCouponBtn');
+        const modalClose = document.querySelector('.modal-close');
+
+        if (addCouponBtn) {
+            addCouponBtn.addEventListener('click', function() {
+                createCouponModal.classList.add('active');
+            });
+        }
+
+        [cancelCouponBtn, modalClose].forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    createCouponModal.classList.remove('active');
+                });
+            }
+        });
+
+        // Close modal on outside click
+        createCouponModal.addEventListener('click', function(e) {
+            if (e.target === createCouponModal) {
+                createCouponModal.classList.remove('active');
+            }
+        });
+
+        // Action menu toggle
+        const actionBtns = document.querySelectorAll('.action-btn');
+        actionBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const menu = this.nextElementSibling;
+                menu.classList.toggle('active');
+            });
+        });
+
+        // Close menus on outside click
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.action-menu.active').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        });
+    });
+</script>
+{% endblock %}

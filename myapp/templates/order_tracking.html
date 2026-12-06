@@ -1,0 +1,20 @@
+<ol class="order-timeline" aria-label="Order progress">
+  {% for step in steps %}
+  <li class="order-step order-step-{{ step.state }}"{% if step.state == 'current' %} aria-current="step"{% endif %}>
+    <span class="order-step-dot" aria-hidden="true"></span>
+    <div>
+      <strong>{{ step.label }}</strong>
+      {% if step.timestamp %}<time datetime="{{ step.timestamp|date:'c' }}">{{ step.timestamp|date:"d M Y" }}</time>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% if order.courier_name or order.tracking_number or order.tracking_url %}
+<div class="order-shipment">
+  {% if order.courier_name %}<p><strong>Courier</strong> {{ order.courier_name }}</p>{% endif %}
+  {% if order.tracking_number %}<p><strong>Tracking number</strong> {{ order.tracking_number }}</p>{% endif %}
+  {% if order.tracking_url %}<a href="{{ order.tracking_url }}" class="btn-outline" target="_blank" rel="noopener noreferrer">Track with courier</a>{% endif %}
+</div>
+{% elif order.status == 'shipped' %}
+<p class="order-tracking-note">Courier tracking details will appear here once available.</p>
+{% endif %}

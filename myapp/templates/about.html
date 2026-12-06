@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — DripNestIndia</title>
+  <meta name="description" content="Learn the story behind DripNestIndia — India's premium aesthetic fashion brand built for the bold generation.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{% url 'myapp:home' %}" class="nav-logo">DripNest<span class="accent">India</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'myapp:home' %}">Home</a></li>
+      <li><a href="{% url 'myapp:products' %}">Products</a></li>
+      <li><a href="{% url 'myapp:about' %}">About</a></li>
+      <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+      <li><a href="{% url 'myapp:order_history' %}">My orders</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="{% url 'myapp:cart' %}" class="cart-btn" aria-label="Cart" style="position: relative; display: flex; align-items: center;">
+  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+  <span style="position: absolute; top: -8px; right: -12px; background: #d81b60; color: #fff; font-size: 11px; font-weight: bold; height: 18px; min-width: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding: 0 4px;">{{ cart_count|default:"0" }}</span>
+</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{% url 'myapp:home' %}">🏠 Home</a>
+  <a href="{% url 'myapp:products' %}">👕 Products</a>
+  <a href="{% url 'myapp:about' %}">✨ About</a>
+  <a href="{% url 'myapp:contact' %}">📞 Contact</a>
+  <a href="{% url 'myapp:order_history' %}">My orders</a>
+  <a href="{% url 'myapp:cart' %}">🛍️ Cart (<span id="real-mobile-cart-count">{{ cart_count|default:"0" }}</span>)</a>
+</div>
+<div class="page-content">
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <span class="section-label" style="color:rgba(255,255,255,0.5);">Our Story</span>
+      <h1>Born from <em>passion,</em><br>built for <em>India</em></h1>
+      <p>
+        DripNestIndia isn't just a clothing brand — it's a movement. A celebration of identity, 
+        expression, and the belief that what you wear should tell your story before you even speak.
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item anim">
+        <h3>10K+</h3>
+        <p>Happy Customers</p>
+      </div>
+      <div class="stat-item anim">
+        <h3>50+</h3>
+        <p>Unique Designs</p>
+      </div>
+      <div class="stat-item anim">
+        <h3>15+</h3>
+        <p>States Delivered</p>
+      </div>
+      <div class="stat-item anim">
+        <h3>4.8★</h3>
+        <p>Average Rating</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <div class="about-story">
+    <div class="about-text">
+      <span class="section-label">Who We Are</span>
+      <h2>Crafted with intention,<br>worn with pride</h2>
+      <p>
+        DripNestIndia was born in 2023 out of frustration — the gap between premium global fashion 
+        and what was available for young Indians who wanted to dress sharp without spending a fortune. 
+        We set out to change that.
+      </p>
+      <p>
+        Every piece we create is designed with one thing in mind: <strong>you</strong>. Our cuts are made 
+        for the Indian body, our fabrics chosen for Indian weather, and our aesthetics reflect the bold, 
+        unapologetic spirit of India's new generation.
+      </p>
+      <p>
+        From minimal tees to statement linen shirts, from jogger lowers to curated combo sets — 
+        everything at DripNestIndia is built to make you feel premium without compromise.
+      </p>
+      <a {% url "myapp:products" %}" class="btn-primary" style="margin-top:8px;">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Explore Collection
+      </a>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-img-block">🧵</div>
+      <div class="about-img-tag">
+        <span class="num">2023</span>
+        <span class="lbl">Founded<br>in India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES SECTION -->
+  <section class="values-section">
+    <div class="section-wrap">
+      <div class="section-head" style="text-align:center;">
+        <span class="section-label">What We Stand For</span>
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">The principles that drive every stitch, every cut, every drop.</p>
+      </div>
+
+      <div class="values-grid stagger">
+        <div class="value-card anim">
+          <div class="value-icon">🎨</div>
+          <h4>Aesthetic First</h4>
+          <p>
+            We believe fashion is art. Every design we drop is intentional — clean lines, bold palettes, 
+            and silhouettes that speak. No filler. Only drip.
+          </p>
+        </div>
+        <div class="value-card anim">
+          <div class="value-icon">🏆</div>
+          <h4>Premium Quality</h4>
+          <p>
+            We source only the finest cottons, linens, and blends. 180–240 GSM fabrics. 
+            Pre-shrunk. Colourfast. Built to last through washes and compliments.
+          </p>
+        </div>
+        <div class="value-card anim">
+          <div class="value-icon">🇮🇳</div>
+          <h4>Proudly Indian</h4>
+          <p>
+            Made for India. Made in India. Our fits are crafted for the Indian frame, 
+            our inspiration drawn from the streets of Mumbai, Delhi, Bangalore, and beyond.
+          </p>
+        </div>
+        <div class="value-card anim">
+          <div class="value-icon">💸</div>
+          <h4>Fair Pricing</h4>
+          <p>
+            Premium shouldn't mean unaffordable. We cut out middlemen to give you 
+            the best quality at honest prices. Real value, every rupee spent.
+          </p>
+        </div>
+        <div class="value-card anim">
+          <div class="value-icon">🌿</div>
+          <h4>Conscious Fashion</h4>
+          <p>
+            We're working towards sustainable practices — from eco-friendly packaging 
+            to responsible sourcing. Fashion that's good for you and the planet.
+          </p>
+        </div>
+        <div class="value-card anim">
+          <div class="value-icon">⚡</div>
+          <h4>Community Driven</h4>
+          <p>
+            DripNestIndia is shaped by its people. Our designs are inspired by your feedback, 
+            your lifestyle, and the culture you breathe. Your drip, your story.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS NOTE -->
+  <section style="background:var(--accent);padding:72px 24px;text-align:center;">
+    <div style="max-width:720px;margin:0 auto;">
+      <span style="font-size:3rem;display:block;margin-bottom:20px;opacity:0.8">"</span>
+      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:400;color:#fff;line-height:1.55;font-style:italic;margin-bottom:28px;">
+        We didn't start DripNestIndia to sell clothes. We started it because we believed 
+        Indian youth deserved to look exceptional every single day — without choosing between 
+        quality and their wallet.
+      </blockquote>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">
+        — The DripNestIndia Team, Mumbai
+      </p>
+      <a {% url "myapp:products" %}" class="btn-primary" style="background:#fff;color:var(--accent);border-color:#fff;margin-top:28px;">
+        Shop the <Collection></Collection>
+      </a>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="section-wrap" style="padding-bottom:80px;">
+    <div class="section-head" style="text-align:center;">
+      <span class="section-label">The People</span>
+      <h2 class="section-title">Meet the Team</h2>
+      <p class="section-subtitle">A passionate group of designers, trendsetters, and fashion lovers.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:48px;" class="stagger">
+      <!-- Team Member 1 -->
+      <div class="anim" style="text-align:center;">
+        <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#2D2D2D,var(--accent));margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:rgba(255,255,255,0.4);">👤</div>
+        <h4 style="font-size:1.2rem;margin-bottom:4px;">Aryan Mehta</h4>
+        <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Co-Founder & Creative Director</p>
+        <p style="font-size:.85rem;color:var(--text-mid);font-weight:300;line-height:1.7;">Obsessed with aesthetics. Former design student who turned his passion into a brand.</p>
+      </div>
+      <!-- Team Member 2 -->
+      <div class="anim" style="text-align:center;">
+        <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#1A2B3B,#3B6B9A);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:rgba(255,255,255,0.4);">👤</div>
+        <h4 style="font-size:1.2rem;margin-bottom:4px;">Sneha Patel</h4>
+        <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Co-Founder & Head of Operations</p>
+        <p style="font-size:.85rem;color:var(--text-mid);font-weight:300;line-height:1.7;">The backbone of DripNestIndia. Makes sure every order reaches you perfectly.</p>
+      </div>
+      <!-- Team Member 3 -->
+      <div class="anim" style="text-align:center;">
+        <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#2D1B08,#8B5E2A);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:rgba(255,255,255,0.4);">👤</div>
+        <h4 style="font-size:1.2rem;margin-bottom:4px;">Rohit Joshi</h4>
+        <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Lead Designer</p>
+        <p style="font-size:.85rem;color:var(--text-mid);font-weight:300;line-height:1.7;">Turns mood boards into wearable art. Finds inspiration in street culture and architecture.</p>
+      </div>
+      <!-- Team Member 4 -->
+      <div class="anim" style="text-align:center;">
+        <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#1F1035,#6B2FA0);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:rgba(255,255,255,0.4);">👤</div>
+        <h4 style="font-size:1.2rem;margin-bottom:4px;">Nisha Rao</h4>
+        <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Brand & Community Manager</p>
+        <p style="font-size:.85rem;color:var(--text-mid);font-weight:300;line-height:1.7;">The voice of DripNestIndia. Manages brand story, social presence, and every customer smile.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'myapp:home' %}"  class="footer-logo">DripNest<span class="accent">India</span></a>
+        <p class="footer-desc">Aesthetic fashion for those who wear their identity. Premium fits, Indian hearts. Founded with a love for clean, bold style.</p>
+        {% include "store_social.html" %}
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a {% url "myapp:home" %}">Home</a></li>
+          <li><a {% url "myapp:products" %}">All Products</a></li>
+          <li><a {% url "myapp:about" %}">About Us</a></li>
+          <li><a {% url "myapp:contact" %}">Contact</a></li>
+          <li><a {% url "myapp:cart" %}">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a {% url "myapp:products" %}">T-Shirts</a></li>
+          <li><a {% url "myapp:products" %}">Shirts</a></li>
+          <li><a {% url "myapp:products" %}">Trousers</a></li>
+          <li><a {% url "myapp:products" %}">Combo Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        {% include "store_footer_contact.html" %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 DripNestIndia. All rights reserved.</p>
+      <div class="footer-bottom-links">{% include "policy_links.html" %}</div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+{% include "floating_cart.html" %}
+</body>
+</html>

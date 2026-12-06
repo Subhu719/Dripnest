@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DripNestIndia Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/store_admin.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'admin/navbar.html' %}
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        {% include 'admin/sidebar.html' %}
+
+        <div class="admin-main">
+
+            <!-- Main Content -->
+            <main class="admin-content">
+                <div class="content-wrapper">
+                    {% block page_header %}
+                    <div class="page-header">
+                        <div class="header-left">
+                            <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+                            <p class="page-subtitle">{% block page_subtitle %}Welcome to admin dashboard{% endblock %}</p>
+                        </div>
+                    </div>
+                    {% endblock %}
+
+                    {% block content %}
+                    <!-- Content goes here -->
+                    {% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="{% static 'js/store_dashboard.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

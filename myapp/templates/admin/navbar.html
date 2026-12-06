@@ -1,0 +1,19 @@
+<header class="admin-navbar">
+    <div class="navbar-container">
+        <div class="navbar-left">
+            <button type="button" class="navbar-hamburger" id="hamburgerBtn" aria-expanded="false" aria-controls="dashboard-sidebar">☰ <span>Menu</span></button>
+            <a class="admin-brand" href="{% url 'myapp:admin_dashboard' %}"><span aria-hidden="true">DN</span> DripNest <small>Admin</small></a>
+            <form action="{% url 'admin:myapp_order_changelist' %}" method="get" class="dashboard-search" role="search">
+                <input type="search" name="q" placeholder="Order number, name or phone" aria-label="Search orders">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <div class="navbar-right dashboard-account">
+            <a class="admin-account-link" href="{% url 'admin:password_change' %}">{{ request.user.get_username }}</a>
+            <form method="post" action="{% url 'admin:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+</header>

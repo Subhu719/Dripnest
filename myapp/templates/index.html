@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title|default:"DripNestIndia — Aesthetic Fashion" }}</title>
+  <meta name="description" content="DripNestIndia — Premium aesthetic T-shirts, Shirts, Trousers & Combo sets. Made for the drip generation.">
+  
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{% url 'myapp:home' %}" class="nav-logo">DripNest<span class="accent">India</span></a>
+    <ul class="nav-links">
+      <li><a href="{% url 'myapp:home' %}">Home</a></li>
+      <li><a href="{% url 'myapp:products' %}">Products</a></li>
+      <li><a href="{% url 'myapp:about' %}">About</a></li>
+      <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+      <li><a href="{% url 'myapp:order_history' %}">My orders</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="{% url 'myapp:cart' %}" class="cart-btn" aria-label="Cart" style="position: relative; display: flex; align-items: center;">
+  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+  <span style="position: absolute; top: -8px; right: -12px; background: #d81b60; color: #fff; font-size: 11px; font-weight: bold; height: 18px; min-width: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding: 0 4px;" data-cart-count>{{ cart_count|default:"0" }}</span>
+</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{% url 'myapp:home' %}">🏠 Home</a>
+  <a href="{% url 'myapp:products' %}">👕 Products</a>
+  <a href="{% url 'myapp:about' %}">✨ About</a>
+  <a href="{% url 'myapp:contact' %}">📞 Contact</a>
+  <a href="{% url 'myapp:order_history' %}">My orders</a>
+
+  <a href="{% url 'myapp:cart' %}">🛍️ Cart (<span id="real-mobile-cart-count" data-cart-count>{{ cart_count|default:"0" }}</span>)</a>
+</div>
+
+{% include "store_messages.html" %}
+
+<div class="page-content">
+  
+  <section class="hero-banner">
+    <div class="hb-left">
+      <div class="hb-pattern"></div>
+      <div class="hb-left-inner">
+        <div class="hb-tag">✦ New Collection — 2026</div>
+        <h1 class="hb-title">
+          Dress<br>the <em>Drip</em><br>You Deserve
+        </h1>
+        <p class="hb-desc">
+          Premium aesthetic fashion for India's bold generation. T-shirts, shirts, lowers &amp; combo sets — crafted for those who dress with intention.
+        </p>
+        <div class="hb-actions">
+          <a href="{% url 'myapp:products' %}" class="hb-btn-primary">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Shop Now
+          </a>
+          <a href="{% url 'myapp:about' %}" class="hb-btn-ghost">Our Story →</a>
+        </div>
+        <div class="hb-stats">
+          <div class="hb-stat">
+            <span class="hb-stat-num">10K+</span>
+            <span class="hb-stat-lbl">Happy Customers</span>
+          </div>
+          <div class="hb-stat-line"></div>
+          <div class="hb-stat">
+            <span class="hb-stat-num">50+</span>
+            <span class="hb-stat-lbl">Unique Designs</span>
+          </div>
+          <div class="hb-stat-line"></div>
+          <div class="hb-stat">
+            <span class="hb-stat-num">4.8★</span>
+            <span class="hb-stat-lbl">Avg. Rating</span>
+          </div>
+        </div>
+        <div class="hb-pills">
+          <span class="hb-pill">🚀 Fast Delivery</span>
+          <span class="hb-pill">🔄 Easy Returns</span>
+          <span class="hb-pill">🇮🇳 Made in India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hb-right">
+      <div class="hb-right-bg"></div>
+      <div class="hb-watermark">DRIP</div>
+
+      {% if hero_primary %}{% include "hero_product_card.html" with product=hero_primary slot=1 only %}{% endif %}
+      {% if hero_secondary %}{% include "hero_product_card.html" with product=hero_secondary slot=2 only %}{% endif %}
+
+      <div class="hb-float-tag">
+        <span class="hb-float-icon">✦</span>
+        <div>
+          <p class="hb-float-title">Free Delivery</p>
+          <p class="hb-float-sub">On orders above ₹{{ shipping_rules.free_above|floatformat:"-2" }}</p>
+        </div>
+      </div>
+
+      <div class="hb-swatches">
+        <span style="background:#1A1616;"></span>
+        <span style="background:#8B004A;"></span>
+        <span style="background:#2B4460;"></span>
+        <span style="background:#3B2618;"></span>
+        <span style="background:#F2EFE7;border:1.5px solid rgba(255,255,255,0.3);"></span>
+        <small>+ 12 more colors</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Free Delivery Above ₹{{ shipping_rules.free_above|floatformat:"-2" }}</span><span class="dot">◆</span>
+      <span>Premium 180 GSM Cotton</span><span class="dot">◆</span>
+      <span>Made in India</span><span class="dot">◆</span>
+      <span>New Arrivals Every Week</span><span class="dot">◆</span>
+      <span>Easy 7-Day Returns</span><span class="dot">◆</span>
+      <span>Cash on Delivery Available</span><span class="dot">◆</span>
+      <span>Free Delivery Above ₹{{ shipping_rules.free_above|floatformat:"-2" }}</span><span class="dot">◆</span>
+      <span>Premium 180 GSM Cotton</span><span class="dot">◆</span>
+      <span>Made in India</span><span class="dot">◆</span>
+      <span>New Arrivals Every Week</span><span class="dot">◆</span>
+      <span>Easy 7-Day Returns</span><span class="dot">◆</span>
+      <span>Cash on Delivery Available</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <section class="section-wrap">
+    <div class="anim">
+      <span class="section-label">Browse by Category</span>
+      <h2 class="section-title">Find Your Style</h2>
+      <p class="section-subtitle">Four drops. One aesthetic. Endlessly versatile.</p>
+    </div>
+    <div class="categories-grid">
+      <a href="{% url 'myapp:products' %}?cat=tshirts" class="cat-card cat-tshirts anim anim-d1">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-emoji">👕</div>
+        <div class="cat-card-info">
+          <h3>T-Shirts</h3>
+          <p>Explore T-Shirts</p>
+          <div class="cat-card-arrow">Shop Now →</div>
+        </div>
+      </a>
+      <a href="{% url 'myapp:products' %}?cat=shirts" class="cat-card cat-shirts anim anim-d2">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-emoji">👔</div>
+        <div class="cat-card-info">
+          <h3>Shirts</h3>
+          <p>Explore Shirts</p>
+          <div class="cat-card-arrow">Shop Now →</div>
+        </div>
+      </a>
+      <a href="{% url 'myapp:products' %}?cat=trousers" class="cat-card cat-trousers anim anim-d3">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-emoji">👖</div>
+        <div class="cat-card-info">
+          <h3>Trousers</h3>
+          <p>Explore Lowers</p>
+          <div class="cat-card-arrow">Shop Now →</div>
+        </div>
+      </a>
+      <a href="{% url 'myapp:products' %}?cat=combos" class="cat-card cat-combos anim anim-d4">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-emoji">🎁</div>
+        <div class="cat-card-info">
+          <h3>Combo Sets</h3>
+          <p>Best value bundles</p>
+          <div class="cat-card-arrow">Shop Now →</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-wrap" style="padding-top:0">
+    <div class="anim">
+      <span class="section-label">Handpicked for You</span>
+      <h2 class="section-title">Featured Drops</h2>
+      <p class="section-subtitle">Our most-loved pieces right now.</p>
+    </div>
+    
+    <div class="products-grid" id="django-products">
+      {% for product in featured_products %}
+          <article class="product-card" style="border: 1px solid #eaeaea; border-radius: 12px; overflow: hidden; transition: 0.3s; background: #fff;">
+            
+            <a href="{% url 'myapp:product_detail' product.slug %}" style="display: block; height: 300px; width: 100%; position: relative; overflow: hidden; background: #f9f9f9;">
+              {% if product.image %}
+                  <img src="{{ product.image.image.url }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;">
+              {% else %}
+                  <img src="https://via.placeholder.com/300x400?text=No+Image" alt="No image" style="width: 100%; height: 100%; object-fit: cover;">
+              {% endif %}
+              
+              {% if product.discount_price %}
+                  <div style="position: absolute; top: 12px; right: 12px; background: #000; color: #fff; padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 20px;">SALE</div>
+              {% endif %}
+            </a>
+            
+            <div style="padding: 16px;">
+              <div style="font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">{{ product.category.name }}</div>
+              
+              <h3 style="font-size: 16px; margin: 0 0 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><a href="{% url 'myapp:product_detail' product.slug %}">{{ product.name }}</a></h3>
+              
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 16px; font-weight: 700; color: #000;">₹{{ product.get_display_price }}</span>
+                {% if product.discount_price %}
+                  <span style="font-size: 14px; text-decoration: line-through; color: #999;">₹{{ product.price }}</span>
+                {% endif %}
+              </div>
+              {% include "add_to_cart.html" %}
+            </div>
+          </article>
+      {% empty %}
+        <p style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px;">No featured products yet. Add some from the admin panel!</p>
+      {% endfor %}
+    </div> <div style="text-align:center;margin-top:44px" class="anim">
+      <a href="{% url 'myapp:products' %}" class="btn-outline">View All Products →</a>
+    </div>
+  </section>
+
+  <section class="promo-banner">
+    <div class="promo-banner-inner">
+      <h2>Your Style Deserves<br>an <em>Upgrade</em></h2>
+      <p>Exclusive combos at unbeatable prices. Curated outfits that do the hard work for you.</p>
+      <a href="{% url 'myapp:products' %}?cat=combos" class="btn-primary">Explore Combo Sets</a>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="trust-grid">
+      <div class="trust-item anim">
+        <div class="trust-icon">🚚</div>
+        <h4>Free Delivery</h4>
+        <p>On all orders above ₹{{ shipping_rules.free_above|floatformat:"-2" }} across India</p>
+      </div>
+      <div class="trust-item anim anim-d1">
+        <div class="trust-icon">🔄</div>
+        <h4>Easy Returns</h4>
+        <p>Hassle-free 7-day return policy</p>
+      </div>
+      <div class="trust-item anim anim-d2">
+        <div class="trust-icon">🏆</div>
+        <h4>Premium Quality</h4>
+        <p>180 GSM cotton, built to last</p>
+      </div>
+      <div class="trust-item anim anim-d3">
+        <div class="trust-icon">🔒</div>
+        <h4>Secure Payment</h4>
+        <p>Cash on delivery</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="anim">
+      <span class="section-label">Customer Love</span>
+      <h2 class="section-title">What They're Saying</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card anim anim-d1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Ordered the Midnight Shadow Tee and I'm obsessed. The fit is perfect, fabric feels premium. Already ordered two more colours."</p>
+        <div class="testimonial-author">
+          <div class="t-avatar">A</div>
+          <div>
+            <div class="t-name">Aditya Sharma</div>
+            <div class="t-loc">Mumbai, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim anim-d2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Bought the Resort Combo Pack as a gift. The packaging and quality were both insane. Delivery was super fast too. Will definitely order again!"</p>
+        <div class="testimonial-author">
+          <div class="t-avatar">P</div>
+          <div>
+            <div class="t-name">Priya Nair</div>
+            <div class="t-loc">Bengaluru, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim anim-d3">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">"The Noir Linen Shirt is straight fire. Great for both casual and semi-formal looks. The material is breathable, perfect for Indian weather."</p>
+        <div class="testimonial-author">
+          <div class="t-avatar">R</div>
+          <div>
+            <div class="t-name">Rahul Verma</div>
+            <div class="t-loc">Delhi, NCR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="{% url 'myapp:home' %}" class="footer-logo">DripNest<span class="accent">India</span></a>
+        <p class="footer-desc">Aesthetic fashion for those who wear their identity. Premium fits, Indian hearts. Founded with a love for clean, bold style.</p>
+        {% include "store_social.html" %}
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="{% url 'myapp:home' %}">Home</a></li>
+          <li><a href="{% url 'myapp:products' %}">All Products</a></li>
+          <li><a href="{% url 'myapp:about' %}">About Us</a></li>
+          <li><a href="{% url 'myapp:contact' %}">Contact</a></li>
+          <li><a href="{% url 'myapp:cart' %}">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="{% url 'myapp:products' %}?cat=tshirts">T-Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}?cat=shirts">Shirts</a></li>
+          <li><a href="{% url 'myapp:products' %}?cat=trousers">Trousers</a></li>
+          <li><a href="{% url 'myapp:products' %}?cat=combos">Combo Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        {% include "store_footer_contact.html" %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DripNestIndia. All rights reserved.</p>
+      <div class="footer-bottom-links">{% include "policy_links.html" %}</div>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/add_to_cart.js' %}"></script>
+{% include "floating_cart.html" %}
+</body>
+</html>

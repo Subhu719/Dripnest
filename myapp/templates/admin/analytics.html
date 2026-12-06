@@ -1,0 +1,217 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block title %}Analytics - DripNestIndia Admin{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+{% block page_subtitle %}Track your store performance and metrics{% endblock %}
+
+{% block content %}
+<div class="analytics-container">
+    <!-- Date Range Selector -->
+    <div class="date-range-selector">
+        <button class="date-btn active">7 Days</button>
+        <button class="date-btn">30 Days</button>
+        <button class="date-btn">90 Days</button>
+        <button class="date-btn">1 Year</button>
+        <button class="date-btn">Custom</button>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-header">
+                <h4>Total Revenue</h4>
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="metric-value">₹{{ total_revenue|default:"0" }}</div>
+            <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>12% vs last period</span>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header">
+                <h4>Total Orders</h4>
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="metric-value">{{ total_orders|default:"0" }}</div>
+            <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>8% vs last period</span>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header">
+                <h4>Average Order Value</h4>
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="metric-value">₹{{ avg_order_value|default:"0" }}</div>
+            <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>5% vs last period</span>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header">
+                <h4>Conversion Rate</h4>
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="metric-value">{{ conversion_rate|default:"0" }}%</div>
+            <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>3% vs last period</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3>Revenue Over Time</h3>
+                <div class="chart-actions">
+                    <button class="chart-btn active">Line</button>
+                    <button class="chart-btn">Bar</button>
+                    <button class="chart-btn">Area</button>
+                </div>
+            </div>
+            <div class="chart-placeholder">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Top Products</h3>
+            </div>
+            <div class="top-products-list">
+                {% for product in top_products %}
+                <div class="product-row">
+                    <div class="product-info">
+                        <p class="product-name">{{ product.name }}</p>
+                        <p class="product-sales">{{ product.sales|default:"0" }} sales</p>
+                    </div>
+                    <div class="product-revenue">₹{{ product.revenue|default:"0" }}</div>
+                </div>
+                {% empty %}
+                <p class="empty-state">No product data</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Top Categories</h3>
+            </div>
+            <div class="categories-list">
+                {% for category in top_categories %}
+                <div class="category-row">
+                    <div class="category-info">
+                        <p class="category-name">{{ category.name }}</p>
+                        <p class="category-count">{{ category.product_count|default:"0" }} products</p>
+                    </div>
+                    <div class="category-percentage">{{ category.percentage|default:"0" }}%</div>
+                    <div class="category-bar">
+                        <div class="category-fill" style="width: {{ category.percentage|default:0 }}%;"></div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="empty-state">No category data</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Analytics -->
+    <div class="analytics-sections">
+        <div class="analytics-card">
+            <div class="card-header">
+                <h3>Sales by Country</h3>
+            </div>
+            <div class="countries-list">
+                <div class="country-item">
+                    <span class="country-name">India</span>
+                    <span class="country-value">₹1,45,000</span>
+                    <div class="country-bar">
+                        <div class="country-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="country-item">
+                    <span class="country-name">USA</span>
+                    <span class="country-value">₹18,000</span>
+                    <div class="country-bar">
+                        <div class="country-fill" style="width: 10%;"></div>
+                    </div>
+                </div>
+                <div class="country-item">
+                    <span class="country-name">UK</span>
+                    <span class="country-value">₹9,000</span>
+                    <div class="country-bar">
+                        <div class="country-fill" style="width: 5%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <div class="card-header">
+                <h3>Payment Methods</h3>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-item">
+                    <span class="payment-method">
+                        <i class="fas fa-credit-card"></i>
+                        Credit Card
+                    </span>
+                    <span class="payment-count">542</span>
+                    <span class="payment-percentage">65%</span>
+                </div>
+                <div class="payment-item">
+                    <span class="payment-method">
+                        <i class="fas fa-mobile-alt"></i>
+                        Mobile Payment
+                    </span>
+                    <span class="payment-count">215</span>
+                    <span class="payment-percentage">26%</span>
+                </div>
+                <div class="payment-item">
+                    <span class="payment-method">
+                        <i class="fas fa-university"></i>
+                        Bank Transfer
+                    </span>
+                    <span class="payment-count">78</span>
+                    <span class="payment-percentage">9%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Date range buttons
+        const dateBtns = document.querySelectorAll('.date-btn');
+        dateBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                dateBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Chart type buttons
+        const chartBtns = document.querySelectorAll('.chart-btn');
+        chartBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const container = this.closest('.chart-header');
+                container.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    });
+</script>
+{% endblock %}

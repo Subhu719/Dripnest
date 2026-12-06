@@ -1,0 +1,12 @@
+{% with picture=product.image price=product.get_display_price %}
+<a class="hb-card hb-card-{{ slot }}" href="{% url 'myapp:product_detail' product.slug %}">
+  <div class="hb-card-img">
+    <img src="{{ picture.image.url }}" alt="{{ picture.alt_text }}" loading="eager">
+    {% if product.badge %}<span class="hb-card-badge">{{ product.badge }}</span>{% endif %}
+  </div>
+  <div class="hb-card-info">
+    <p class="hb-card-name">{{ product.name }}</p>
+    <p class="hb-card-price">₹{{ price }}{% if product.original_price and product.original_price > price %} <s>₹{{ product.original_price }}</s>{% elif product.price > price %} <s>₹{{ product.price }}</s>{% endif %}</p>
+  </div>
+</a>
+{% endwith %}
